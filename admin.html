@@ -95,6 +95,13 @@ button:disabled{opacity:.5;cursor:default}
       <div class="row" style="margin-top:12px"><button id="aGo">Yayınla</button><button class="sec" id="aOff">Duyuruyu kaldır</button></div>
       <div id="amsg" class="msg"></div>
     </div>
+    <div class="card">
+      <h2>Güncelleme uyarısı</h2>
+      <p class="muted">Play'de yeni sürüm <b>yayınlanınca</b> buraya o sürümün numarasını (versionCode, ör. 18) yaz. Eski sürümdeki oyunculara oyunu açınca "Yeni güncelleme var!" penceresi çıkar (6 saatte bir, "Sonra" ile kapanır). Play onaylamadan girme.</p>
+      <div class="cur" id="vCur">Yükleniyor…</div>
+      <div class="row"><div><label>Play'deki son sürüm numarası</label><input id="vN" type="number" min="1" max="9999" placeholder="18"></div><button id="vGo">Kaydet</button></div>
+      <div id="vmsg" class="msg"></div>
+    </div>
   </section>
 
   <section data-p="boost" hidden>
@@ -212,6 +219,7 @@ async function loadOps() {
   try { const s = await OPS.get(), d = s.exists ? s.data() : {}, now = Date.now();
     const a = d.ann && (!d.ann.until || d.ann.until > now) ? d.ann : null, b = d.boost && d.boost.until > now ? d.boost : null;
     $('annCur').textContent = a ? `Şu an yayında: "${a.title}"\n${a.text}\nBitiş: ${when(a.until)}` : 'Şu an yayında duyuru yok.';
+    $('vCur').textContent = d.latest ? `Şu an kayıtlı son sürüm: ${d.latest.ver} (${when(d.latest.t)})` : 'Henüz son sürüm girilmedi.';
     $('bCur').textContent = b ? `Şu an aktif: ${b.name} · ${b.gold}× altın · ${b.pxp}× Pass XP\nBitiş: ${when(b.until)}` : 'Şu an aktif etkinlik yok.';
   } catch (e) { $('annCur').textContent = $('bCur').textContent = 'Okunamadı: ' + (e.message || e); }
 }
@@ -228,6 +236,8 @@ $('bGo').onclick = async () => {
   try { await OPS.set({ boost: { id: 'b' + Date.now(), name, gold, pxp, until: Date.now() + h * 36e5, t: Date.now() } }, { merge: true });
     say('bmsg', `${name} başladı (${h} saat).`, true); loadOps(); } catch (e) { say('bmsg', 'Hata: ' + (e.message || e)); }
 };
+$('vGo').onclick = async () => { const ver = parseInt($('vN').value, 10); if (!(ver > 0)) return say('vmsg', 'Geçerli bir sayı yaz.');
+  try { await OPS.set({ latest: { ver, t: Date.now() } }, { merge: true }); say('vmsg', `Kaydedildi: ${ver}. Eski sürümdekiler uyarılacak.`, true); loadOps(); } catch (e) { say('vmsg', 'Hata: ' + (e.message || e)); } };
 $('bOff').onclick = async () => { try { await OPS.set({ boost: firebase.firestore.FieldValue.delete() }, { merge: true }); say('bmsg', 'Etkinlik bitirildi.', true); loadOps(); } catch (e) { say('bmsg', 'Hata: ' + (e.message || e)); } };
 </script>
 </body>
