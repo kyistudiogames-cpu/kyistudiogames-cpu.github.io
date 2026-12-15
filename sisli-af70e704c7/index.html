@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Şişli MYO"><link rel="apple-touch-icon" href="img/logo.png">
+<title>Şişli MYO · Uygulama Konsepti</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#0277C0;--bd:#015a92;--g:#78AF28;--n:#0F1B26;--bg:#F3F6F9;--card:#fff;--tx:#14202B;--tx2:#3d4a57;--mut:#6B7886;--line:#E3E8EE;--tb:#E4F0F9;--tg:#EDF5E1;--tgc:#5d8f17;--to:#FDF0DF;--toc:#c06a00;--sh:rgba(15,27,38,.1)}
+.ph.dark{--b:#3A9FE0;--n:#22303D;--bg:#0B1219;--card:#16202A;--tx:#E8EEF3;--tx2:#C3CDD6;--mut:#93A1AE;--line:#26333F;--tb:#14324B;--tg:#1F3315;--tgc:#A3D65F;--to:#3A2A12;--toc:#F0A64A;--sh:rgba(0,0,0,.4);color:var(--tx)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#dfe5ea;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;color:var(--tx);display:flex;justify-content:center;align-items:center;min-height:100vh}
+.ph{width:390px;height:844px;background:var(--bg);color:var(--tx);transition:background .3s;border-radius:48px;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(15,27,38,.25),0 0 0 10px #10171d}
+.sb{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-weight:600;font-size:15px;z-index:20;color:var(--tx)}
+.sb.w{color:#fff}
+.isl{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:21}
+.scr{position:absolute;inset:0;overflow-y:auto;padding-bottom:110px;display:none;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* nav */
+.nav{position:absolute;left:12px;right:12px;bottom:18px;height:70px;background:var(--card);border-radius:24px;display:flex;justify-content:space-around;align-items:center;box-shadow:0 8px 30px var(--sh);z-index:15}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut);cursor:pointer;width:64px}
+.nav div.on{color:var(--b)}
+.nav svg{width:24px;height:24px}
+.nav .kart{width:56px;height:56px;margin-top:-26px;border-radius:18px;background:var(--b);color:#fff;justify-content:center;box-shadow:0 8px 18px rgba(2,119,192,.4)}
+.nav .kart span{display:none}
+.nav .kart.on{color:#fff}
+.scr:not(#home):before{content:'';position:sticky;top:0;display:block;height:46px;margin-bottom:-46px;background:linear-gradient(var(--card) 70%,transparent);z-index:5}
+/* home */
+.hero{height:300px;position:relative;background:url(img/bina.jpg) center/cover;color:#fff}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,38,.55) 0%,rgba(15,27,38,.15) 35%,rgba(2,90,146,.9) 100%)}
+.hero>*{position:relative;z-index:1}
+.htop{display:flex;justify-content:space-between;align-items:center;padding:58px 20px 0}
+.htop img{height:48px}
+.bell{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);display:grid;place-items:center;position:relative}
+.bell i{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--g);border:2px solid #0d5f95}
+.hi{position:absolute;left:20px;bottom:64px}
+.hi small{font-size:14px;opacity:.85}
+.hi h1{font:800 28px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em;line-height:1.05}
+.next{margin:-46px 16px 0;position:relative;z-index:2;background:var(--card);border-radius:22px;padding:16px;box-shadow:0 10px 30px var(--sh)}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}
+.nx{display:flex;align-items:center;gap:14px;margin-top:10px}
+.tm{background:var(--b);color:#fff;border-radius:14px;padding:8px 10px;text-align:center;min-width:64px}
+.tm b{font:800 19px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em;display:block;line-height:1}
+.tm small{font-size:11px;opacity:.85}
+.nx h3{font-size:18px;font-weight:700}
+.nx p{font-size:13px;color:var(--mut)}
+.live{margin-left:auto;font-size:11px;font-weight:700;color:var(--g);background:var(--tg);padding:5px 9px;border-radius:20px;white-space:nowrap}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:24px 20px 10px}
+.sec h2{font:800 19px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em}
+.sec a{font-size:13px;font-weight:600;color:var(--b);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px}
+.q{background:var(--card);border-radius:18px;padding:12px 4px 10px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;line-height:1.15}
+.q i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin:0 auto 7px;background:var(--tb);color:var(--b)}
+.q i.gr{background:var(--tg);color:var(--tgc)}
+.q svg{width:22px;height:22px}
+.ann{margin:0 16px;background:var(--card);border-radius:20px;overflow:hidden}
+.an{display:flex;gap:14px;padding:14px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer}
+.an:last-child{border:0}
+.dt{width:50px;height:54px;border-radius:14px;background:var(--b);color:#fff;text-align:center;padding-top:7px;flex:none}
+.dt b{font:800 19px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em;display:block;line-height:1}
+.dt small{font-size:12px}
+.an h4{font-size:14.5px;font-weight:600;line-height:1.25}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;margin-bottom:4px;background:var(--tb);color:var(--b)}
+.tag.g{background:var(--tg);color:var(--tgc)}.tag.o{background:var(--to);color:var(--toc)}
+.ev{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.evc .pl{position:absolute;top:14px;right:14px;left:auto;bottom:auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.nw{flex:none;width:250px;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+.nw img{width:100%;height:150px;object-fit:cover;display:block}
+.nw div{padding:12px 14px 14px}.nw small{display:block;font-size:12.5px;font-weight:600;color:var(--b)}
+.nw h4{font:800 15px 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.25;margin-top:3px}
+.bq{margin:0 16px;padding:18px;border-radius:22px;background:var(--n);color:#fff;display:flex;gap:14px;align-items:center;cursor:pointer}
+.bq img{width:74px;height:74px;border-radius:16px;object-fit:cover;object-position:top}
+.bq small{display:block;font-size:12.5px;font-weight:600;color:#b9e07c}.bq h4{font-size:14.5px;line-height:1.3;margin-top:3px}
+#shM .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#shM .gal img{flex:none;scroll-snap-align:start}
+#shM img,#shM video{width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-bottom:12px;display:block;background:#000}
+.ev::-webkit-scrollbar{display:none}
+.evc{flex:none;width:230px;height:250px;border-radius:22px;overflow:hidden;position:relative;color:#fff;background-size:cover;background-position:center}
+.evc:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(15,27,38,.9))}
+.evc div{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
+.evc small{display:block;font-size:13px;font-weight:600;color:#b9e07c}
+.evc h4{font:800 17px 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.2;margin-top:3px}
+/* page header */
+.ph2{padding:62px 20px 14px;background:var(--card)}
+.ph2 h1{font:800 28px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em}
+.ph2 p{font-size:14px;color:var(--mut)}
+.chips{display:flex;gap:8px;padding:14px 16px 4px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);font-size:13px;font-weight:600;color:var(--mut);cursor:pointer;border:1px solid var(--line)}
+.chip.on{background:var(--n);color:#fff;border-color:var(--n)}
+/* schedule */
+.days{display:flex;gap:8px;padding:14px 16px}
+.day{flex:1;background:var(--card);border-radius:16px;text-align:center;padding:9px 0;cursor:pointer;border:1px solid var(--line)}
+.day small{font-size:11px;color:var(--mut);font-weight:600;display:block}
+.day b{font:800 17px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em}
+.day.on{background:var(--b);border-color:var(--b);color:#fff}.day.on small{color:#cfe6f5}
+.cls{margin:0 16px 10px;background:var(--card);border-radius:20px;padding:14px 16px;display:flex;gap:14px;position:relative;overflow:hidden}
+.cls:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--b))}
+.cls .t{min-width:52px}
+.cls .t b{font:800 16px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em;display:block}
+.cls .t small{font-size:12px;color:var(--mut)}
+.cls h4{font-size:16px;font-weight:700}
+.cls p{font-size:13px;color:var(--mut);margin-top:2px}
+.cls .rm{margin-left:auto;align-self:center;font:800 14px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em;background:var(--bg);padding:6px 10px;border-radius:10px;white-space:nowrap}
+/* menu */
+.mnh{margin:4px 16px 12px;border-radius:22px;background:var(--n);color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.mnh b{font:800 26px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em}
+.mnh small{opacity:.7;font-size:13px}
+.dish{margin:0 16px 10px;background:var(--card);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.dish i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--b);background:var(--tb);flex:none;text-align:center;line-height:1.05}
+.dish h4{font-size:16px;font-weight:700}
+.dish p{font-size:12.5px;color:var(--mut)}
+.dish span{margin-left:auto;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.tot{margin:6px 16px;display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--mut);padding:0 4px}
+/* back + new screens */
+.bk{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:600;color:var(--b);cursor:pointer;margin-bottom:6px}
+.ph2 .act{float:right;font-size:13px;font-weight:600;color:var(--b);cursor:pointer;margin-top:12px}
+.grp{font-size:13px;font-weight:600;color:var(--mut);padding:16px 20px 8px}
+.nt{margin:0 16px 8px;background:var(--card);border-radius:18px;padding:14px;display:flex;gap:12px;cursor:pointer;position:relative}
+.nt i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--tb);color:var(--b)}
+.nt i.g{background:var(--tg);color:var(--tgc)}.nt i.o{background:var(--to);color:var(--toc)}
+.nt i svg{width:20px;height:20px}
+.nt h4{font-size:14.5px;font-weight:700;line-height:1.25;padding-right:44px}
+.nt p{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.35}
+.nt time{position:absolute;right:14px;top:14px;font-size:12px;color:var(--mut)}
+.nt.u:after{content:'';position:absolute;right:16px;bottom:16px;width:8px;height:8px;border-radius:50%;background:var(--b)}
+.ex .cd{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap;padding:5px 9px;border-radius:10px;background:var(--tb);color:var(--b)}
+.ex .cd.done{background:var(--tg);color:var(--tgc)}
+.ex p{font-size:12.5px;color:var(--mut);margin-top:2px}
+.club{margin:0 16px 10px;background:var(--card);border-radius:20px;padding:16px}
+.club .hd{display:flex;gap:12px;align-items:center}
+.club .lg{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff;font:800 16px 'Schibsted Grotesk',sans-serif}
+.club h4{font-size:16px;font-weight:700;line-height:1.2}
+.club p{font-size:13px;color:var(--mut)}
+.club .nx2{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:13px;display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+.club .nx2 b{font-weight:600}
+.club .nx2 span{color:var(--mut);white-space:nowrap}
+.jb{margin-left:auto;height:34px;padding:0 14px;border-radius:12px;border:0;background:var(--b);color:#fff;font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;white-space:nowrap}
+.jb.in{background:var(--tg);color:var(--tgc)}
+.thm{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer}
+.hbtn{display:flex;gap:8px}
+.bell{cursor:pointer}
+/* card */
+.cardw{padding:62px 20px 0}
+.idc{margin-top:16px;border-radius:26px;overflow:hidden;background:linear-gradient(140deg,#0277C0 0%,#015a92 60%,#0F1B26 100%);color:#fff;position:relative;padding:20px;min-height:220px;box-shadow:0 16px 40px rgba(2,90,146,.35)}
+.idc:before{content:'';position:absolute;right:-70px;top:-50px;width:260px;height:260px;background:url(img/isaret.png) center/contain no-repeat;opacity:.14}
+.idc .top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.idc .top img{height:34px}
+.idc .top span{font-size:12px;font-weight:600;background:rgba(255,255,255,.15);padding:5px 9px;border-radius:8px}
+.idc .who{display:flex;gap:14px;align-items:center;margin-top:22px;position:relative}
+.av{width:62px;height:62px;border-radius:18px;background:#dbe8f2;color:var(--b);display:grid;place-items:center;font:800 22px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em}
+.idc h3{font-size:21px;font-weight:700}
+.idc p{font-size:13px;opacity:.85}
+.idc .row{display:flex;gap:22px;margin-top:18px;position:relative}
+.idc .row small{font-size:12px;opacity:.7;display:block}
+.idc .row b{font:800 17px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em;letter-spacing:.5px}
+.qrw{margin:16px 0 0;background:#fff;color:#14202B;border-radius:24px;padding:20px;text-align:center}
+.qrw svg{width:190px;height:190px}
+.qrw h4{font-size:16px;font-weight:700;margin-top:8px}
+.qrw p{font-size:13px;color:var(--mut)}
+.bar{height:5px;border-radius:5px;background:var(--line);margin:12px auto 0;width:180px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);width:100%;animation:qr 30s linear infinite}
+@keyframes qr{from{width:100%}to{width:0}}
+.use{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.use div{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;font-weight:600}
+.use b{display:block;font:800 15px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em;color:var(--b)}
+.note{font-size:11px;color:var(--mut);text-align:center;padding:16px 0 0}
+/* detail sheet */
+.sh{position:absolute;inset:0;background:rgba(15,27,38,.45);z-index:30;display:none;align-items:flex-end}
+.sh.on{display:flex}
+.shc{background:var(--card);width:100%;border-radius:28px 28px 0 0;padding:14px 22px 40px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.shc .gr{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 16px}
+.shc h3{font-size:20px;font-weight:700;line-height:1.2;margin:6px 0 10px}
+.shc p{font-size:14.5px;line-height:1.5;color:var(--tx2)}
+.shc a.lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;height:50px;border-radius:16px;border:1.5px solid var(--line);color:var(--b);font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;text-decoration:none}
+.shc a.lk[hidden]{display:none}
+.shc button{margin-top:10px;width:100%;height:50px;border:0;border-radius:16px;background:var(--b);color:#fff;font:600 16px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;cursor:pointer}
+.cap{position:fixed;left:24px;top:24px;font-size:13px;color:#56636f;max-width:260px;line-height:1.45}
+.cap b{display:block;font:800 17px 'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em;color:var(--n);margin-bottom:4px}
+@media(max-width:700px){.cap{display:none}body{background:var(--bg)}.ph{border-radius:0;box-shadow:none;width:100vw;height:100vh}}
+/* v7 yeni ekranlar */
+.pb{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}
+.pb i{display:block;height:100%;border-radius:8px;background:var(--g)}
+.pb i.o{background:#F0A030}.pb i.r{background:#E5484D}
+.dv{margin:0 16px 10px;background:var(--card);border-radius:18px;padding:14px 16px}
+.dv .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dv h4{font-size:15px;font-weight:700}
+.dv .h span{font:800 15px 'Schibsted Grotesk',sans-serif;white-space:nowrap}
+.dv p{font-size:12.5px;color:var(--mut);margin-top:6px}
+.dv p.w{color:#E5484D;font-weight:600}
+.warn{margin:0 16px 12px;border-radius:18px;padding:14px 16px;background:#FDECEC;color:#A4262C;font-size:13.5px;line-height:1.4;display:flex;gap:10px;align-items:flex-start}
+.ph.dark .warn{background:#3A1A1C;color:#FF9A9E}
+.warn svg{flex:none;width:20px;height:20px;margin-top:1px}
+.ak .an{cursor:default}.ak .an.now{background:var(--tb)}
+.ak .dt.g{background:var(--g)}.ak .dt.n{background:var(--n)}.ak .dt.o{background:#F0A030}
+.ak .an p{font-size:12.5px;color:var(--mut);margin-top:2px}
+.today{margin:0 16px 8px;font-size:12px;font-weight:700;color:var(--b);display:flex;align-items:center;gap:8px}
+.today:after{content:'';flex:1;height:2px;background:var(--b);border-radius:2px}
+.od{margin:0 16px 10px;background:var(--card);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.ck{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);flex:none;display:grid;place-items:center;cursor:pointer;margin-top:1px}
+.ck.on{background:var(--g);border-color:var(--g)}
+.ck svg{width:16px;height:16px;opacity:0}.ck.on svg{opacity:1}
+.od h4{font-size:15px;font-weight:700;line-height:1.25}
+.od.done h4{text-decoration:line-through;color:var(--mut)}
+.od p{font-size:12.5px;color:var(--mut);margin-top:2px}
+.od .cd{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap;padding:5px 9px;border-radius:10px;background:var(--tb);color:var(--b)}
+.od .cd.u{background:#FDECEC;color:#C4282E}.ph.dark .od .cd.u{background:#3A1A1C;color:#FF9A9E}
+.od.done .cd{background:var(--tg);color:var(--tgc)}
+.dish .v{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;background:var(--tg);color:var(--tgc);margin-left:6px;vertical-align:2px}
+.map{margin:12px 16px 0;background:var(--card);border-radius:22px;padding:10px;position:relative}
+.map svg{width:100%;height:auto;display:block}
+.map .bl{cursor:pointer}
+.map .bl rect{fill:var(--tb);stroke:var(--b);stroke-width:1.5;transition:fill .2s}
+.map .bl text{fill:var(--b);font:700 11px -apple-system,'Segoe UI',Roboto,sans-serif;text-anchor:middle;pointer-events:none}
+.map .bl.on rect{fill:var(--b)}.map .bl.on text{fill:#fff}
+.map .yol{fill:none;stroke:var(--line);stroke-width:14;stroke-linecap:round}
+.map .pin{animation:pin 1.4s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}
+@keyframes pin{50%{transform:translateY(-4px)}}
+.bi{margin:12px 16px 0;background:var(--card);border-radius:20px;padding:16px}
+.bi h4{font-size:17px;font-weight:700}.bi p{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+.bi a{display:flex;align-items:center;justify-content:center;margin-top:12px;height:46px;border-radius:14px;background:var(--b);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.pro{margin:4px 16px 0;background:var(--card);border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
+.pro h3{font-size:19px;font-weight:700}.pro p{font-size:13px;color:var(--mut)}
+.set{margin:0 16px;background:var(--card);border-radius:20px;overflow:hidden}
+.set>div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;cursor:pointer}
+.set>div:last-child{border:0}
+.set>div small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.set>div em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mut)}
+.sw{margin-left:auto;width:48px;height:28px;border-radius:28px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:var(--g)}.sw.on:after{left:23px}
+.out{margin:14px 16px 0;height:50px;border-radius:16px;border:1.5px solid var(--line);display:grid;place-items:center;color:#E5484D;font-weight:600;cursor:pointer}
+.pav{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.92);color:var(--b);display:grid;place-items:center;font:800 14px 'Schibsted Grotesk',sans-serif;cursor:pointer}
+.toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,20px);background:var(--n);color:#fff;padding:11px 16px;border-radius:14px;font-size:13.5px;font-weight:600;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* v8: iskelet, mikro animasyon, bos/hata ekranlari, widget */
+.skel{position:absolute;left:0;right:0;top:0;min-height:100%;background:var(--bg);z-index:6;padding:62px 16px 0;animation:none}
+.skel .sk{background:var(--line);border-radius:18px;margin-bottom:10px;animation:sk .8s ease-in-out infinite alternate}
+.skel .sk.t{height:30px;width:55%;border-radius:10px}.skel .sk.s{height:14px;width:75%;border-radius:8px;margin-bottom:22px}
+@keyframes sk{to{opacity:.4}}
+.q,.an,.nt,.dish,.od,.club,.nw,.evc,.dv,.bq,.set>div,.day,.chip,.jb,.next{transition:transform .15s ease}
+.q:active,.an:active,.nt:active,.dish:active,.od:active,.club:active,.nw:active,.evc:active,.dv:active,.bq:active,.next:active,.day:active,.chip:active,.jb:active{transform:scale(.96)}
+.ck.on{animation:pop .3s ease}.jb.in{animation:pop .3s ease}
+@keyframes pop{40%{transform:scale(1.25)}}
+.od.bye{animation:bye .32s ease forwards}
+@keyframes bye{to{transform:translateX(60px);opacity:0}}
+.nav div.on svg{animation:bnc .35s ease}
+@keyframes bnc{40%{transform:translateY(-4px)}}
+.an,.nt,.dv,.od,.dish,.club,.cls{animation:rise .3s ease both}
+.an:nth-child(2),.nt:nth-child(3),.dv:nth-child(2),.od:nth-child(2),.dish:nth-child(2),.club:nth-child(2),.cls:nth-child(2){animation-delay:.04s}
+.an:nth-child(3),.nt:nth-child(4),.dv:nth-child(3),.od:nth-child(3),.dish:nth-child(3),.club:nth-child(3){animation-delay:.08s}
+.an:nth-child(n+4),.nt:nth-child(n+5),.dv:nth-child(n+4),.od:nth-child(n+4),.dish:nth-child(n+4),.club:nth-child(n+4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.emp{text-align:center;padding:30px 30px 10px}
+.emp svg{width:150px;height:120px}
+.emp h4{font:800 18px 'Schibsted Grotesk',sans-serif;margin-top:10px}
+.emp p{font-size:13.5px;color:var(--mut);margin-top:4px;line-height:1.4}
+.emp button{margin-top:16px;height:44px;padding:0 22px;border:0;border-radius:14px;background:var(--b);color:#fff;font:600 14.5px -apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
+.srch{margin:12px 16px 0;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--mut)}
+.srch input{border:0;outline:0;background:none;flex:1;font:15px -apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tx)}
+.off{position:absolute;inset:0;z-index:35;background:var(--bg);display:none;flex-direction:column;justify-content:center}
+.off.on{display:flex;animation:in .25s ease}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-3px}
+@keyframes rot{to{transform:rotate(360deg)}}
+#widget{background:linear-gradient(160deg,#5b8fc7 0%,#2c4f86 45%,#1b2b4a 100%);color:#fff;padding-bottom:40px}
+.scr#widget:before{display:none}
+.wtop{padding:58px 20px 0}.wtop .bk{color:#fff}
+.wtop h1{font:800 24px 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em}.wtop p{font-size:13px;opacity:.8}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 16px;padding:18px 22px 0}.wgrid>*{min-width:0}
+.wgrid .ap{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.22)}
+.wgrid .ap.me{background:#fff url(img/isaret.png) center/70% no-repeat}
+.wg{border-radius:22px;background:rgba(255,255,255,.96);color:#14202B;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.wg.s{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.wg.m{grid-column:span 4;display:flex;gap:14px}
+.wg small{font-size:11px;font-weight:700;color:#0277C0;display:flex;align-items:center;gap:5px}
+.wg small img{width:14px;height:14px}
+.wg b{font:800 30px 'Schibsted Grotesk',sans-serif;letter-spacing:-.03em;line-height:1;margin-top:auto}
+.wg h5{font-size:14px;font-weight:700;margin-top:4px}.wg p{font-size:12px;color:#6B7886}
+.wg .pr{height:5px;border-radius:5px;background:#E3E8EE;margin-top:8px;overflow:hidden}.wg .pr i{display:block;height:100%;width:62%;background:#78AF28}
+.wg .col{flex:1;min-width:0}.wg .ln{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #E3E8EE;font-size:12.5px}
+.wg .ln:last-child{border:0}.wg .ln em{font-style:normal;font-weight:800;color:#0277C0;width:40px}
+.wg .ln.w{color:#C4282E;font-weight:600}
+.lock{margin:26px 22px 0;text-align:center}
+.lock .tm{font:700 64px -apple-system,'SF Pro Display',sans-serif;letter-spacing:-.02em;background:none;padding:0;line-height:1}
+.lock .dd{font-size:15px;font-weight:600;opacity:.85}
+.lock .lw{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.lock .lw div{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:16px;padding:8px 12px;font-size:12px;text-align:left;line-height:1.3}
+.lock .lw b{display:block;font-size:14px}
+.wcap{margin:22px 22px 0;font-size:12.5px;opacity:.85;line-height:1.45;text-align:center}
+.wsec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;padding:26px 22px 0}
+/* v9 notlar */
+.gno{margin:12px 16px 0;border-radius:22px;background:var(--n);color:#fff;padding:16px 10px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.gno>div+div{border-left:1px solid rgba(255,255,255,.15)}
+.gno small{display:block;font-size:11.5px;opacity:.7;font-weight:600}
+.gno b{font:800 26px 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.2}
+.gno em{font-style:normal;font-size:11px;opacity:.6;margin-left:2px}
+.gc{margin:0 16px 10px;background:var(--card);border-radius:18px;padding:14px 16px;animation:rise .3s ease both}
+.gc .h{display:flex;gap:12px;align-items:center}
+.gc h4{font-size:15px;font-weight:700;line-height:1.25}
+.gc p{font-size:12.5px;color:var(--mut);margin-top:2px}
+.lt{margin-left:auto;min-width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 17px 'Schibsted Grotesk',sans-serif;background:var(--tg);color:var(--tgc);flex:none}
+.lt.m{background:var(--tb);color:var(--b)}.lt.f{background:#FDECEC;color:#C4282E}.ph.dark .lt.f{background:#3A1A1C;color:#FF9A9E}
+.lt.n{background:var(--bg);color:var(--mut)}
+.sc{display:flex;gap:8px;margin-top:10px}
+.sc div{flex:1;background:var(--bg);border-radius:12px;padding:7px 10px;font-size:11.5px;color:var(--mut);font-weight:600}
+.sc b{display:block;font:800 16px 'Schibsted Grotesk',sans-serif;color:var(--tx)}
+.need{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--b)}
+.need.w{color:#C4282E}
+.sl{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mut);font-weight:600}
+.sl input{flex:1;accent-color:var(--b)}
+.sl b{min-width:28px;text-align:right;color:var(--tx);font:800 15px 'Schibsted Grotesk',sans-serif}
+.tt{margin:0 16px 10px;background:var(--card);border-radius:18px;overflow:hidden}
+.tt .r{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.tt .r:last-child{border:0}.tt .r span{color:var(--mut);font-size:12.5px;margin-left:auto}
+.tt .r b{width:34px;text-align:right;font:800 14px 'Schibsted Grotesk',sans-serif;color:var(--b)}
+.tt .hd{background:var(--bg);font-weight:700;font-size:13px}
+
+#spl{position:absolute;inset:0;z-index:60;background:linear-gradient(160deg,#0277C0,#015a92 60%,#0F1B26);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+#spl img{width:62%;animation:sp 1.1s ease both}#spl .ld{margin-top:34px;width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}#spl .ld i{display:block;height:100%;width:40%;background:#78AF28;border-radius:3px;animation:ldm 1s ease-in-out infinite}
+#spl small{position:absolute;bottom:42px;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:.5px}
+@keyframes sp{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes ldm{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+#lgn{position:absolute;inset:0;z-index:55;background:var(--card);color:var(--tx);overflow-y:auto;padding:110px 28px 40px;display:flex;flex-direction:column}
+#lgn.hid,#spl.hid{opacity:0;pointer-events:none}#lgn{transition:opacity .4s}
+#lgn .lg{width:72%;margin:0 auto 40px;display:block}.ph.dark #lgn .lg{filter:brightness(0) invert(1)}
+#lgn h2{font-size:22px;margin:0 0 4px}#lgn>p{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+#lgn label{font-size:13px;font-weight:600;color:var(--tx2);display:block;margin:0 0 6px}
+#lgn .fi{position:relative;margin-bottom:16px}#lgn input{width:100%;box-sizing:border-box;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 46px 0 14px;font-size:15px;background:var(--bg);color:var(--tx);outline:none;font-family:inherit}
+#lgn input:focus{border-color:var(--b)}#lgn .eye{position:absolute;right:12px;bottom:13px;cursor:pointer;color:var(--mut)}
+#lgn .btn{height:52px;border-radius:12px;background:var(--b);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 18px;cursor:pointer;margin-top:6px}
+#lgn .btn.ld{opacity:.7;pointer-events:none}#lgn .lk{text-align:center;color:var(--b);font-size:13.5px;font-weight:600;margin-top:18px;cursor:pointer}
+#lgn .er{color:#d33;font-size:12.5px;min-height:18px;margin:-6px 0 6px}#lgn .ft{margin-top:auto;padding-top:26px;text-align:center;color:var(--mut);font-size:11.5px}
+@media(max-width:700px){.ph{height:100dvh}.ph>.isl,#sb{display:none!important}}</style></head><body>
+<div class="cap"><b>Şişli MYO · Mobil Uygulama</b>Konsept arayüz tasarımı ve tıklanabilir prototip.<br>Tasarım: Taha Buluç, Grafik Tasarımı Programı.<br>Veriler örnektir.</div>
+<div class="ph">
+ <div class="isl"></div>
+ <div class="sb w" id="sb"><span>09:41</span><span>●●● 5G ▮</span></div>
+
+ <!-- ACILIS -->
+ <div id="spl"><img src="img/logo_beyaz.png" alt="Şişli MYO"><div class="ld"><i></i></div><small>Öğrenci Uygulaması</small></div>
+ <!-- GIRIS -->
+ <div id="lgn" class="hid">
+  <img class="lg" src="img/logo.png" alt="Şişli MYO">
+  <h2>Hoş geldin</h2><p id="lgSub">UMIS hesabınla giriş yap</p>
+  <div class="fi"><label id="lgL1">E-posta</label><input id="lgU" type="email" autocomplete="username" placeholder="ad.soyad@ogr.sisli.edu.tr"></div>
+  <div class="fi"><label>Şifre</label><input id="lgP" type="password" autocomplete="current-password" placeholder="••••••••"><span class="eye" id="lgEye"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+  <div class="er" id="lgEr"></div>
+  <div class="btn" id="lgB"><span>Giriş yap</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  <div class="lk" id="lgF">Şifremi unuttum</div>
+  <div class="lk" id="lgM">Öğrenci numaran ile giriş yap</div>
+  <div class="ft">Konsept · Giriş bilgileri hiçbir yere gönderilmez.</div>
+ </div>
+
+ <!-- ANA SAYFA -->
+ <div class="scr on" id="home">
+  <div class="hero">
+   <div class="htop"><img src="img/logo_beyaz.png" alt="Şişli MYO"><div class="hbtn"><div class="thm" id="thm" title="Karanlık mod"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><div class="pav" data-go="profil" title="Profil">TB</div><div class="bell" data-go="notif"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 9a5 5 0 0 1 10 0v4l1.5 2.5h-13L5 13zM8 17.5a2 2 0 0 0 4 0"/></svg><i></i></div></div></div>
+   <div class="hi"><small>Günaydın,</small><h1>Taha</h1></div>
+  </div>
+  <div class="next">
+   <div class="lbl">Sıradaki dersin</div>
+   <div class="nx"><div class="tm"><b>10:30</b><small>25 dk</small></div><div><h3>Tipografi I</h3><p>Maslak · B Blok 204</p></div><span class="live">● Yaklaşıyor</span></div>
+  </div>
+  <div class="sec"><h2>Hızlı erişim</h2></div>
+  <div class="grid">
+   <div class="q" data-go="takvim"><i class="gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></i>Takvim</div>
+   <div class="q" data-go="exams"><i class="gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></i>Sınavlar</div>
+   <div class="q" data-go="devam"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Devamsızlık</div>
+   <div class="q" data-go="grades"><i class="gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>Notlarım</div>
+   <div class="q" data-sheet="erasmus"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>Erasmus</div>
+   <div class="q" data-sheet="staj"><i class="gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/></svg></i>Staj</div>
+   <div class="q" data-go="clubs"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M15 14.6c2.6-.4 4.8 1 5.5 4"/></svg></i>Kulüpler</div>
+   <div class="q" data-go="odev"><i class="gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg></i>Ödevler</div>
+   <div class="q" data-go="menu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg></i>Yemek</div>
+   <div class="q" data-go="harita"><i class="gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i>Kampüs</div>
+   <div class="q" data-go="profil"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i>Profil</div>
+  </div>
+  <div class="sec"><h2>Duyurular</h2><a data-go="ann">Tümü</a></div>
+  <div class="ann" id="annHome"></div>
+  <div class="sec"><h2>Etkinlikler</h2></div>
+  <div class="ev">
+   <div class="evc" style="background-image:url(img/sks.jpg)" data-sheet="tiyatro"><div><small>2 Aralık</small><h4>Tiyatro İzleme Etkinliği</h4></div></div>
+   <div class="evc" style="background-image:url(img/kariyer.jpg)" data-sheet="sektor"><div><small>25 Kasım</small><h4>Geleceğimizi Keşfediyoruz III. Sektör Buluşması</h4></div></div>
+   <div class="evc" style="background-image:url(img/kadraj_poster.jpg)" data-sheet="kadraj"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0277C0"><path d="M7 4l13 8-13 8z"/></svg></span><div><small>26 Kasım · Video</small><h4>Kadrajın Ardında</h4></div></div>
+  </div>
+  <div class="sec"><h2>Kampüsten</h2></div>
+  <div class="ev">
+   <div class="nw" data-sheet="shg"><img src="img/shg0.jpg" alt=""><div><small>7 Aralık · Yeni</small><h4>Dünya Sivil Havacılık Günü kutlu olsun!</h4></div></div>
+   <div class="nw" data-sheet="gg"><img src="img/goingglobal.jpg" alt=""><div><small>Konferans</small><h4>Going Global 2026 Konferansı’ndaydık</h4></div></div>
+   <div class="nw" data-sheet="im"><img src="img/imodern.jpg" alt=""><div><small>İç Mekan Tasarımı</small><h4>İstanbul Modern’de üretim yöntemleri atölyesi</h4></div></div>
+   <div class="nw" data-sheet="if"><img src="img/ifte.jpg" alt=""><div><small>Sivil Havacılık</small><h4>IFTE Havacılık Eğitim Fuarı</h4></div></div>
+   <div class="nw" data-sheet="ic"><img src="img/icsie.jpg" alt=""><div><small>Kongre</small><h4>ICSIE 2026 Travnik’te gerçekleştirildi</h4></div></div>
+   <div class="nw" data-sheet="hv"><img src="img/havacilik.jpg" alt=""><div><small>Kariyer</small><h4>Havacılıkta Deneyim Buluşması</h4></div></div>
+   <div class="nw" data-sheet="lg"><img src="img/logitrans.jpg" alt=""><div><small>Fuar</small><h4>Logitrans Fuarı’ndaydık</h4></div></div>
+  </div>
+  <div class="sec"><h2>Kasım Bülteni</h2></div>
+  <div class="bq" data-sheet="mezun"><img src="img/mezun.jpg" alt=""><div><small>Mezun Sohbetleri</small><h4>“Kariyerin bir anda değil, sabırla, emekle ve kararlılıkla inşa edildiğine inanıyorum.”</h4></div></div>
+  <div style="height:20px"></div>
+ </div>
+
+ <!-- DUYURULAR -->
+ <div class="scr" id="ann">
+  <div class="ph2"><h1>Duyurular</h1><p>Okuldan gelen her şey tek yerde.</p></div>
+  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="annQ" placeholder="Duyurularda ara"></label>
+  <div class="chips" id="annChips"><div class="chip on" data-f="all">Tümü</div><div class="chip" data-f="Sınav">Sınav</div><div class="chip" data-f="Erasmus">Erasmus</div><div class="chip" data-f="Etkinlik">Etkinlik</div></div>
+  <div class="ann" id="annAll" style="margin-top:10px"></div>
+ </div>
+
+ <!-- AKADEMIK TAKVIM -->
+ <div class="scr" id="takvim">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><h1>Akademik Takvim</h1><p>2026-2027 Eğitim Öğretim Yılı</p></div>
+  <div class="chips" id="akChips"><div class="chip on" data-f="all">Tümü</div><div class="chip" data-f="g">Sınav</div><div class="chip" data-f="o">Tatil</div><div class="chip" data-f="n">Kayıt</div></div>
+  <div id="akList" class="ak" style="margin-top:10px"></div>
+  <div class="note" style="padding:14px 20px">Konsept · Tarihler örnektir; resmi takvim okul tarafından ilan edilir.</div>
+ </div>
+
+ <!-- NOTLAR -->
+ <div class="scr" id="grades">
+  <div class="ph2"><h1>Notlarım</h1><p>2026-2027 Güz Yarıyılı · Grafik Tasarımı</p></div>
+  <div class="chips" id="grChips"><div class="chip on" data-f="d">Bu dönem</div><div class="chip" data-f="h">Not hesapla</div><div class="chip" data-f="t">Transkript</div></div>
+  <div class="gno">
+   <div><small>AGNO</small><b id="gGno">0</b><em>/ 4,00</em></div>
+   <div><small>Dönem ort. (tahmini)</small><b id="gYno">0</b><em>/ 4,00</em></div>
+   <div><small>AKTS</small><b id="gAkts">0</b><em>/ 120</em></div>
+  </div>
+  <div class="grp" id="gInfo"></div>
+  <div id="glist"></div>
+  <div class="note" style="padding:10px 20px 0">Konsept · Örnek veri. Ağırlık: ara %40, final %60. Finalden en az 50, ortalamada en az 60 gerekir; harf aralıkları okul yönetmeliğine göre ayarlanır.</div>
+ </div>
+
+ <!-- BILDIRIMLER -->
+ <div class="scr" id="notif">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><span class="act" id="readAll">Tümünü okundu say</span><h1>Bildirimler</h1></div>
+  <div id="nlist"></div>
+ </div>
+
+ <!-- SINAVLAR -->
+ <div class="scr" id="exams">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><h1>Sınav Takvimi</h1><p>2026-2027 Güz · Grafik Tasarımı 1. sınıf</p></div>
+  <div class="chips" id="exChips"><div class="chip on" data-f="final">Final</div><div class="chip" data-f="but">Bütünleme</div><div class="chip" data-f="ara">Ara sınav</div></div>
+  <div class="grp" id="exInfo"></div>
+  <div class="ann ex" id="exList"></div>
+  <div class="note" style="padding:14px 20px">Konsept · Tarihler örnektir; kesin takvim okul tarafından ilan edilir.</div>
+ </div>
+
+ <!-- KULUPLER -->
+ <div class="scr" id="clubs">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><h1>Kulüpler</h1><p>Katıl, etkinliklerden ilk sen haberdar ol.</p></div>
+  <div style="height:12px"></div>
+  <div id="clist"></div>
+ </div>
+
+
+ <!-- DEVAMSIZLIK -->
+ <div class="scr" id="devam">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><h1>Devamsızlık</h1><p>Her derste en fazla %30 devamsızlık hakkın var.</p></div>
+  <div style="height:12px"></div>
+  <div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div id="dvWarn"></div></div>
+  <div id="dvList"></div>
+  <div class="note" style="padding:6px 20px 0">Konsept · Örnek veri. Yoklama, öğrenci kartındaki QR ile alınır.</div>
+ </div>
+
+ <!-- ODEVLER -->
+ <div class="scr" id="odev">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><h1>Ödevler</h1><p>Proje teslimlerin ve kalan süreler.</p></div>
+  <div class="chips" id="odChips"><div class="chip on" data-f="0">Yaklaşan</div><div class="chip" data-f="1">Teslim edildi</div></div>
+  <div style="height:10px"></div>
+  <div id="odList"></div>
+ </div>
+
+ <!-- YEMEK -->
+ <div class="scr" id="menu">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><h1>Günün Menüsü</h1><p>Kafeterya · 11:30 – 14:30</p></div>
+  <div class="days" id="mDays"></div>
+  <div class="mnh"><div><small>Toplam</small><br><b id="mKcal">0</b> <small>kcal</small></div><div style="text-align:right"><small>Öğrenci fiyatı</small><br><b>₺85</b></div></div>
+  <div id="mList"></div>
+  <div class="note" style="padding:6px 20px 0">Konsept · Menü ve fiyat örnektir.</div>
+ </div>
+
+ <!-- KAMPUS HARITASI -->
+ <div class="scr" id="harita">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><h1>Kampüs</h1><p>Dersliğini, kütüphaneyi, kafeteryayı bul.</p></div>
+  <div class="map"><svg viewBox="0 0 340 300" id="mapSvg">
+   <path class="yol" d="M20 150H320M170 20V280"/>
+   <g class="bl" data-b="A"><rect x="30" y="30" width="110" height="90" rx="12"/><text x="85" y="80">A Blok</text></g>
+   <g class="bl" data-b="B"><rect x="200" y="30" width="110" height="90" rx="12"/><text x="255" y="80">B Blok</text></g>
+   <g class="bl" data-b="C"><rect x="30" y="180" width="110" height="50" rx="12"/><text x="85" y="209">C Blok</text></g>
+   <g class="bl" data-b="K"><rect x="30" y="240" width="110" height="40" rx="12"/><text x="85" y="264">Kütüphane</text></g>
+   <g class="bl" data-b="Y"><rect x="200" y="180" width="110" height="40" rx="12"/><text x="255" y="204">Kafeterya</text></g>
+   <g class="bl" data-b="O"><rect x="200" y="230" width="110" height="50" rx="12"/><text x="255" y="259">Öğrenci İşleri</text></g>
+   <g id="pin"><g class="pin"><path d="M0 0c-8 0-13-6-13-12a13 13 0 0 1 26 0c0 6-5 12-13 12z" fill="#78AF28" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-13" r="4.5" fill="#fff"/></g></g>
+  </svg></div>
+  <div class="bi"><h4 id="bT"></h4><p id="bP"></p><a href="https://www.google.com/maps/search/?api=1&query=%C5%9Ei%C5%9Fli+Meslek+Y%C3%BCksekokulu" target="_blank" rel="noopener">Yol tarifi al</a></div>
+  <div class="note" style="padding:14px 20px">Konsept · Şematik plan, gerçek ölçekte değildir.</div>
+ </div>
+
+ <!-- PROFIL -->
+ <div class="scr" id="profil">
+  <div class="ph2"><div class="bk" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Ana Sayfa</div><h1>Profil</h1></div>
+  <div style="height:12px"></div>
+  <div class="pro"><div class="av" style="background:var(--tb)">TB</div><div><h3>Taha Buluç</h3><p>Grafik Tasarımı · 1. sınıf</p></div></div>
+  <div class="grp">Belgeler</div>
+  <div class="set">
+   <div data-belge="Öğrenci belgesi">Öğrenci belgesi<small>Barkodlu, PDF</small><em>Al ›</em></div>
+   <div data-belge="Transkript">Transkript<small>Not dökümü, PDF</small><em>Al ›</em></div>
+  </div>
+  <div class="grp">Bildirimler</div>
+  <div class="set" id="ntSet"></div>
+  <div class="grp">Görünüm</div>
+  <div class="set">
+   <div id="dkRow">Karanlık mod<span class="sw" id="dkSw"></span></div>
+   <div id="lnRow">Dil<em id="lnV">Türkçe ›</em></div>
+   <div data-go="widget">Ana ekran widget’ı<small>iPhone ve Android</small><em>Gör ›</em></div>
+   <div id="offRow">Bağlantı yok ekranı<small>Önizleme</small><em>Gör ›</em></div>
+  </div>
+  <div class="out" id="outB">Çıkış yap</div>
+  <div class="note">Şişli MYO · Uygulama konsepti v2</div>
+ </div>
+
+
+ <!-- WIDGET -->
+ <div class="scr" id="widget">
+  <div class="wtop"><div class="bk" data-go="profil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Profil</div><h1>Ana ekran widget’ı</h1><p>Uygulamayı açmadan sıradaki dersini gör.</p></div>
+  <div class="lock"><div class="tm">10:05</div><div class="dd">Perşembe 10 Aralık</div>
+   <div class="lw"><div><b>10:30 · B-204</b>Tipografi I</div><div><b>2 gün</b>Afiş teslimi</div></div></div>
+  <div class="wsec">Ana ekran</div>
+  <div class="wgrid">
+   <div class="wg s"><small><img src="img/isaret.png" alt="">Sıradaki ders</small><b>10:30</b><h5>Tipografi I</h5><p>B Blok 204 · 25 dk</p><div class="pr"><i></i></div></div>
+   <div class="ap me"></div><div class="ap"></div><div class="ap"></div><div class="ap"></div>
+   <div class="wg m"><div class="col"><small><img src="img/isaret.png" alt="">Bugün · Per 10</small>
+    <div class="ln"><em>10:30</em>Grafik Tasarım Atölyesi</div><div class="ln"><em>15:00</em>İngilizce I</div><div class="ln w">İngilizce I: 1 saat hakkın kaldı</div></div></div>
+   <div class="ap"></div><div class="ap"></div><div class="ap"></div><div class="ap"></div>
+  </div>
+  <div class="wcap">Widget, ders saatine göre kendini günceller. Dokununca uygulamada ilgili ekran açılır.</div>
+ </div>
+
+ <div class="off" id="off"><div class="emp">
+  <svg viewBox="0 0 150 120"><circle cx="75" cy="60" r="52" fill="var(--tb)"/><path d="M38 52a52 52 0 0 1 74 0M50 65a34 34 0 0 1 50 0M62 78a16 16 0 0 1 26 0" fill="none" stroke="var(--b)" stroke-width="7" stroke-linecap="round"/><circle cx="75" cy="92" r="6" fill="var(--b)"/><path d="M36 30l78 66" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/></svg>
+  <h4>İnternet bağlantısı yok</h4><p>Öğrenci kartın ve notların çevrimdışı da çalışır. Bağlanınca her şey güncellenir.</p>
+  <button id="offB">Tekrar dene</button></div></div>
+
+ <!-- KART -->
+ <div class="scr" id="card">
+  <div class="cardw">
+   <div class="ph2" style="padding:0 0 4px;background:none"><h1>Öğrenci Kartı</h1><p>Turnikede ve etkinlik girişlerinde okut.</p></div>
+   <div class="idc">
+    <div class="top"><img src="img/logo_beyaz.png" alt=""><span>Öğrenci</span></div>
+    <div class="who"><div class="av">TB</div><div><h3>Taha Buluç</h3><p>Grafik Tasarımı Programı</p></div></div>
+    <div class="row"><div><small>Öğrenci no</small><b>2025 0000 00</b></div><div><small>Sınıf</small><b>1</b></div><div><small>Geçerlilik</small><b>2026-27</b></div></div>
+   </div>
+   <div class="qrw"><svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg><h4>Okutmaya hazır</h4><p>Kod 30 saniyede bir yenilenir</p><div class="bar"><i></i></div></div>
+   <div class="use"><div><b>Turnike</b>Giriş</div><div><b>Yoklama</b>Derse giriş</div><div><b>Etkinlik</b>Katılım</div></div>
+  </div>
+ </div>
+
+ <div class="nav" id="nav">
+  <div class="on" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Ana Sayfa</div>
+  <div data-go="takvim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>Takvim</div>
+  <div class="kart" data-go="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M14 20v1M20 14v1"/></svg><span>Kart</span></div>
+  <div data-go="ann"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4l3 1 9 5V4L7 9z"/><path d="M7 15l1 5h2"/></svg>Duyurular</div>
+  <div data-go="grades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Notlar</div>
+ </div>
+
+ <div class="toast" id="toast"></div>
+ <div class="sh" id="sh"><div class="shc"><div class="gr"></div><div id="shM"></div><span class="tag" id="shTag"></span><h3 id="shT"></h3><p id="shP"></p><a class="lk" id="shL" target="_blank" rel="noopener">Devamını sitede oku <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button id="shB">Tamam</button></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const tc=t=>{const l=t.toLocaleLowerCase('tr-TR');return l.charAt(0).toLocaleUpperCase('tr-TR')+l.slice(1)};
+const ANN=[
+ ['7','Ara','Erasmus','Erasmus Bilgilendirme Toplantısı','Erasmus+ başvuru koşulları ve süreci anlatılacak.','https://www.sisli.edu.tr/paylasim/erasmus-bilgilendirme-toplantisi-2/'],
+ ['4','Ara','Sınav','Güz Yarıyılı Ara Sınav Mazeret ve Telafi Sınavı Başvuru Sonuçları ile Sınav Tarihleri','Başvuru sonuçları ve sınav tarihleri açıklandı.','https://www.sisli.edu.tr/paylasim/2026-2027-egitim-ogretim-yili-guz-yariyili-ara-sinav-mazeret-telafi-sinavi-basvuru-degerlendirme-sonuclari-ve-sinav-tarihleri/'],
+ ['2','Ara','Etkinlik','Tiyatro İzleme Etkinliği','Tüm öğrencilerimiz davetli.','https://www.sisli.edu.tr/paylasim/tiyatro-izleme-etkinligi/'],
+ ['1','Ara','Sınav','Güz Yarıyılı Ara Sınav Mazeret ve Telafi Sınavı Hakkında','Başvurular Öğrenci İşleri Birimi’nden alınıyor.','https://www.sisli.edu.tr/paylasim/2026-2027-egitim-ogretim-yili-guz-yariyili-ara-sinav-mazeret-sinavi-telafi-sinavi-hk/'],
+ ['1','Ara','Erasmus','Erasmus+ Öğrenci Hareketliliği Kazanan Öğrencilere İlişkin Duyuru','Kazanan öğrenci listesi yayımlandı.','https://www.sisli.edu.tr/paylasim/erasmus-ogrenci-hareketliligi-kazanan-ogrencilere-iliskin-duyuru-2/']];
+const TC={Sınav:'o',Erasmus:'',Etkinlik:'g'};
+const annRow=(a,i)=>`<div class="an" data-ann="${i}"><div class="dt"><b>${a[0]}</b><small>${a[1]}</small></div><div><span class="tag ${TC[a[2]]}">${a[2]}</span><h4>${a[3]}</h4></div></div>`;
+$('annHome').innerHTML=ANN.slice(0,3).map(annRow).join('');
+const drawAnn=f=>$('annAll').innerHTML=ANN.map((a,i)=>[a,i]).filter(([a])=>f==='all'||a[2]===f).map(([a,i])=>annRow(a,i)).join('');
+drawAnn('all');
+$('annChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;[...$('annChips').children].forEach(x=>x.classList.toggle('on',x===c));drawAnn(c.dataset.f)};
+const DAYS=['Pzt','Sal','Çar','Per','Cum'],NUM=[7,8,9,10,11];
+/* akademik takvim */
+const AK=[['22','Eyl','b','Güz yarıyılı dersleri başlıyor','Ders kayıtları tamamlandı'],['29','Eki','o','Cumhuriyet Bayramı','Resmi tatil, ders yok'],['17','Kas','g','Ara sınav haftası','17-21 Kasım'],['1','Ara','n','Mazeret sınavı başvuruları','Öğrenci İşleri Birimi'],['','','now','',''],['1','Oca','o','Yılbaşı','Resmi tatil'],['4','Oca','g','Final sınavları','4-15 Ocak'],['25','Oca','g','Bütünleme sınavları','25-29 Ocak'],['2','Şub','n','Bahar dönemi kayıt yenileme','2-6 Şubat · Harç ödemesi'],['16','Şub','b','Bahar yarıyılı dersleri başlıyor','']];
+const drawAk=f=>$('akList').innerHTML=AK.filter(a=>a[2]==='now'?f==='all':f==='all'||a[2]===f).map(a=>a[2]==='now'?'<div class="today">Bugün · 10 Aralık</div>':`<div class="ann" style="margin-bottom:8px"><div class="an"><div class="dt ${a[2]==='b'?'':a[2]}"><b>${a[0]}</b><small>${a[1]}</small></div><div><span class="tag ${{g:'g',o:'o',n:'',b:''}[a[2]]}">${{g:'Sınav',o:'Tatil',n:'Kayıt',b:'Dönem'}[a[2]]}</span><h4>${a[3]}</h4>${a[4]?`<p>${a[4]}</p>`:''}</div></div></div>`).join('');
+drawAk('all');$('akChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;[...$('akChips').children].forEach(x=>x.classList.toggle('on',x===c));drawAk(c.dataset.f)};
+/* notlar: ders, AKTS, ara, final(null=acıklanmadi) */
+const GR=[['Temel Tasarım',6,82],['Bilgisayar Destekli Tasarım I',5,88],['Tipografi I',4,76],['Sanat Tarihi',3,64],['Fotoğrafçılık',4,91],['Türk Dili I',2,70],['Grafik Tasarım Atölyesi',4,null],['İngilizce I',2,58]];
+const LET=[[90,'AA',4],[85,'BA',3.5],[80,'BB',3],[75,'CB',2.5],[70,'CC',2],[65,'DC',1.5],[60,'DD',1],[50,'FD',.5],[0,'FF',0]];
+const letter=(a,f)=>{const o=a*.4+f*.6;if(f<50)return['FF',0,o];const l=LET.find(x=>o>=x[0]);return[l[1],l[2],o]};
+const FIN=GR.map(g=>g[2]===null?null:Math.min(100,Math.max(50,g[2])));
+const PAST=[['2025-2026 Bahar (örnek önceki dönem)',[['Temel Fotoğraf',4,'BA'],['Renk Bilgisi',4,'AA'],['Görsel Kültür',3,'BB'],['Atatürk İlkeleri I',2,'CB']]]];
+const fmt=n=>n.toFixed(2).replace('.',',');
+let gF='d';
+const needFor=(a,l)=>{const t=LET.find(x=>x[1]===l)[0];const f=Math.ceil((t-a*.4)/.6);return Math.max(50,f)};
+const drawGr=()=>{
+ const cur=GR.map((g,i)=>g[2]===null?null:[...letter(g[2],FIN[i]),g[1]]).filter(Boolean);
+ const ak=cur.reduce((t,c)=>t+c[3],0),yn=cur.reduce((t,c)=>t+c[1]*c[3],0)/ak;
+ const pa=PAST[0][1],pak=pa.reduce((t,p)=>t+p[1],0),pp=pa.reduce((t,p)=>t+LET.find(x=>x[1]===p[2])[2]*p[1],0);
+ $('gYno').textContent=fmt(yn);$('gGno').textContent=fmt((pp+yn*ak)/(pak+ak));$('gAkts').textContent=pak+GR.reduce((t,g)=>t+g[1],0);
+ if(gF==='d'){$('gInfo').textContent='Ara sınav notların açıklandı · Finaller 4 Ocak’ta';
+  $('glist').innerHTML=GR.map(g=>{if(g[2]===null)return `<div class="gc"><div class="h"><div><h4>${g[0]}</h4><p>${g[1]} AKTS · Ara sınav notu henüz açıklanmadı</p></div><span class="lt n">–</span></div></div>`;
+   const n=needFor(g[2],'DD'),c=needFor(g[2],'CC');
+   return `<div class="gc"><div class="h"><div><h4>${g[0]}</h4><p>${g[1]} AKTS</p></div><span class="lt m">${g[2]}</span></div><div class="sc"><div>Ara (%40)<b>${g[2]}</b></div><div>Final (%60)<b>–</b></div></div><div class="need ${n>70?'w':''}">Geçmek için finalden en az ${n} · CC için ${c}</div></div>`}).join('')}
+ else if(gF==='h'){$('gInfo').textContent='Final notunu kaydır, harf notunu ve ortalamanı gör';
+  $('glist').innerHTML=GR.map((g,i)=>{if(g[2]===null)return'';const[l,,o]=letter(g[2],FIN[i]);
+   return `<div class="gc"><div class="h"><div><h4>${g[0]}</h4><p>Ara ${g[2]} · Ortalama ${o.toFixed(1).replace('.',',')}</p></div><span class="lt ${l==='FF'||l==='FD'?'f':''}" id="lt${i}">${l}</span></div><label class="sl">Final<input type="range" min="0" max="100" value="${FIN[i]}" data-fi="${i}"><b id="fv${i}">${FIN[i]}</b></label></div>`}).join('')}
+ else{$('gInfo').textContent='Not dökümü';
+  $('glist').innerHTML=PAST.map(([t,c])=>`<div class="tt"><div class="r hd">${t}<span>AKTS</span><b>Not</b></div>${c.map(x=>`<div class="r">${x[0]}<span>${x[1]}</span><b>${x[2]}</b></div>`).join('')}</div>`).join('')
+   +`<div class="tt"><div class="r hd">2026-2027 Güz (devam ediyor)<span>AKTS</span><b>Not</b></div>${GR.map(g=>`<div class="r">${g[0]}<span>${g[1]}</span><b>–</b></div>`).join('')}</div>`}};
+drawGr();
+$('grChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;[...$('grChips').children].forEach(x=>x.classList.toggle('on',x===c));gF=c.dataset.f;drawGr()};
+$('glist').addEventListener('input',e=>{const r=e.target.closest('[data-fi]');if(!r)return;const i=+r.dataset.fi;FIN[i]=+r.value;const[l,,o]=letter(GR[i][2],FIN[i]);
+ $('fv'+i).textContent=FIN[i];const L=$('lt'+i);L.textContent=l;L.className='lt'+(l==='FF'||l==='FD'?' f':'');L.closest('.gc').querySelector('p').textContent=`Ara ${GR[i][2]} · Ortalama ${o.toFixed(1).replace('.',',')}`;
+ const cur=GR.map((g,k)=>g[2]===null?null:[...letter(g[2],FIN[k]),g[1]]).filter(Boolean),ak=cur.reduce((t,c)=>t+c[3],0),yn=cur.reduce((t,c)=>t+c[1]*c[3],0)/ak;
+ const pa=PAST[0][1],pak=pa.reduce((t,p)=>t+p[1],0),pp=pa.reduce((t,p)=>t+LET.find(x=>x[1]===p[2])[2]*p[1],0);$('gYno').textContent=fmt(yn);$('gGno').textContent=fmt((pp+yn*ak)/(pak+ak))});
+/* bildirimler */
+const IC={not:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',meg:'<path d="M4 10v4l3 1 9 5V4L7 9z"/><path d="M7 15l1 5h2"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',ppl:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/>'};
+const NT=[['Bugün','not','g','Tipografi I ara sınav notun açıklandı','Notun 76. Ayrıntılar Notlarım bölümünde.','09:12','grades',1],
+ ['Bugün','cal','','Sıradaki dersin 10:30’da','Tipografi I · Maslak, B Blok 204','08:00','home',1],
+ ['Bugün','clk','o','İngilizce I: 2 saat devamsızlık hakkın kaldı','Sınırı aşarsan finale giremezsin.','07:45','devam',1],
+ ['Dün','meg','','Erasmus Bilgilendirme Toplantısı yarın','Başvuru koşulları ve süreç anlatılacak.','16:30','ann',0],
+ ['Dün','doc','','Final sınavı takvimi yayımlandı','Sınavların 4 Ocak’ta başlıyor.','11:05','exams',0],
+ ['Bu hafta','ppl','g','Dijital Medya ve İçerik Kulübü','Yeni etkinlik: “Kadrajın Ardında” videosu yayında.','Pzt','clubs',0]];
+const drawN=()=>{let g='',h='';NT.forEach((n,i)=>{if(n[0]!==g){g=n[0];h+=`<div class="grp">${g}</div>`}
+ h+=`<div class="nt ${n[7]?'u':''}" data-nt="${i}"><i class="${n[2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${IC[n[1]]}</svg></i><div><h4>${n[3]}</h4><p>${n[4]}</p></div><time>${n[5]}</time></div>`});
+ $('nlist').innerHTML=h;document.querySelector('.bell i').style.display=NT.some(n=>n[7])?'':'none'};
+drawN();
+$('readAll').onclick=()=>{NT.forEach(n=>n[7]=0);drawN()};
+$('nlist').onclick=e=>{const t=e.target.closest('[data-nt]');if(!t)return;const n=NT[+t.dataset.nt];n[7]=0;drawN();if($(n[6])&&$(n[6]).classList.contains('scr'))go(n[6]);else if(SH[n[6]])sheet(...SH[n[6]])};
+/* sinavlar */
+const EX={final:['Final haftası: 4-15 Ocak 2027',[['4','Oca','Temel Tasarım','10:00 · A-101',27],['5','Oca','Tipografi I','10:30 · B-204',28],['6','Oca','Sanat Tarihi','14:00 · C-110',29],['7','Oca','Fotoğrafçılık','09:00 · Stüdyo 1',30],['8','Oca','Bilgisayar Destekli Tasarım I','13:00 · Lab 3',31],['11','Oca','Türk Dili I','11:00 · Uzaktan',34],['12','Oca','İngilizce I','15:00 · Uzaktan',35]]],
+ but:['Bütünleme haftası: 25-29 Ocak 2027',[['25','Oca','Bütünleme sınavları','Saatler daha sonra ilan edilecek.',48]]],
+ ara:['Ara sınavlar tamamlandı',[['17','Kas','Tipografi I','Not: 76',-1],['18','Kas','Temel Tasarım','Not: 82',-1],['19','Kas','Fotoğrafçılık','Not: 91',-1],['20','Kas','Sanat Tarihi','Not: 64',-1]]]};
+const drawEx=f=>{$('exInfo').textContent=EX[f][0];$('exList').innerHTML=EX[f][1].map(x=>`<div class="an"><div class="dt"><b>${x[0]}</b><small>${x[1]}</small></div><div><h4>${x[2]}</h4><p>${x[3]}</p></div><span class="cd ${x[4]<0?'done':''}">${x[4]<0?'Bitti':x[4]+' gün'}</span></div>`).join('')};
+drawEx('final');
+$('exChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;[...$('exChips').children].forEach(x=>x.classList.toggle('on',x===c));drawEx(c.dataset.f)};
+/* kulupler */
+const CL=[['DM','#0277C0','Dijital Medya ve İçerik Kulübü','Çekim, kurgu ve sosyal medya','Kadrajın Ardında · 26 Kasım','kadraj',1],
+ ['KG','#78AF28','Kariyer ve Gelişim Kulübü','CV, mülakat ve sektör buluşmaları','Logitrans Fuarı · 26 Kasım','lg',0],
+ ['DT','#0F1B26','Dış Ticaret Kulübü','Lojistik ve uluslararası ticaret','Logitrans Fuarı · 26 Kasım','lg',0],
+ ['EP','#c06a00','E-Ticaret ve Pazarlama Kulübü','Dijital pazarlama ve marka','Logitrans Fuarı · 26 Kasım','lg',0]];
+const drawC=()=>$('clist').innerHTML=CL.map((c,i)=>`<div class="club"><div class="hd"><div class="lg" style="background:${c[1]}">${c[0]}</div><div><h4>${c[2]}</h4><p>${c[3]}</p></div><button class="jb ${c[6]?'in':''}" data-cj="${i}">${c[6]?'Üyesin':'Katıl'}</button></div><div class="nx2" data-sheet="${c[5]}"><b>Son etkinlik</b><span>${c[4]}</span></div></div>`).join('');
+drawC();
+$('clist').addEventListener('click',e=>{const b=e.target.closest('[data-cj]');if(!b)return;e.stopPropagation();CL[+b.dataset.cj][6]^=1;drawC()},true);
+/* karanlik mod */
+{const ph=document.querySelector('.ph');let v=null;try{v=localStorage.getItem('smyo-dark')}catch(e){}let d=v===null?matchMedia('(prefers-color-scheme: dark)').matches:v==='1';ph.classList.toggle('dark',d);
+ $('thm').onclick=()=>{d=!d;ph.classList.toggle('dark',d);try{localStorage.setItem('smyo-dark',d?'1':'0')}catch(e){}}}
+/* qr (desen, gerçek kod değil) */
+(()=>{let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;let h='';
+ const fin=(x,y)=>{h+=`<rect x="${x}" y="${y}" width="7" height="7" fill="#0F1B26"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0F1B26"/>`};
+ for(let y=0;y<29;y++)for(let x=0;x<29;x++){const inF=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);if(!inF&&R()<.47)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0F1B26"/>`}
+ fin(0,0);fin(22,0);fin(0,22);h+=`<rect x="11.5" y="11.5" width="6" height="6" rx="1.2" fill="#fff"/><image href="img/isaret.png" x="12" y="12" width="5" height="5"/>`;$('qr').innerHTML=h})();
+/* v7: yeni ekranlar */
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2000)};
+/* devamsizlik: ders, haftalik saat, kullanilan saat */
+const DV=[['Temel Tasarım',4,3],['Bilgisayar Destekli Tasarım I',4,2],['Tipografi I',3,6],['Sanat Tarihi',2,4],['Fotoğrafçılık',3,0],['Türk Dili I',2,2],['Grafik Tasarım Atölyesi',4,5],['İngilizce I',2,6.4],['Desen ve Çizim',3,1]];
+{let w='';$('dvList').innerHTML=DV.map(d=>{const lim=Math.floor(d[1]*14*.3),u=d[2],k=lim-u,r=u/lim,c=r>=.75?'r':r>=.5?'o':'';if(r>=.75&&!w)w=`<b>${d[0]}</b> dersinde sınıra çok yakınsın: ${Math.max(0,Math.floor(k))} saat hakkın kaldı. Sınırı aşarsan finale giremezsin.`;
+ return `<div class="dv"><div class="h"><h4>${d[0]}</h4><span>${String(u).replace('.',',')} / ${lim} sa</span></div><div class="pb"><i class="${c}" style="width:${Math.max(3,Math.min(100,r*100))}%"></i></div><p class="${c==='r'?'w':''}">${k<=0?'Sınır doldu':Math.floor(k)+' saat hakkın kaldı'} · Haftada ${d[1]} saat</p></div>`}).join('');$('dvWarn').innerHTML=w}
+/* odevler */
+const OD=[['Afiş tasarımı: Kendi tipografik afişin','Tipografi I',2,0],['Renk çemberi ve kontrast çalışması','Temel Tasarım',5,0],['Portre serisi, 10 kare','Fotoğrafçılık',9,0],['Logo yenileme projesi, 3 öneri','Grafik Tasarım Atölyesi',13,0],['Rönesans sanatçısı sunumu','Sanat Tarihi',-3,1],['Illustrator vektör çizim ödevi','Bilgisayar Destekli Tasarım I',-6,1]];
+let odF=0;const drawOd=()=>$('odList').innerHTML=OD.map((o,i)=>[o,i]).filter(([o])=>o[3]===odF).map(([o,i])=>`<div class="od ${o[3]?'done':''}"><div class="ck ${o[3]?'on':''}" data-od="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><div><h4>${o[0]}</h4><p>${o[1]}</p></div><span class="cd ${!o[3]&&o[2]<=3?'u':''}">${o[3]?'Teslim edildi':o[2]===1?'Yarın':o[2]+' gün'}</span></div>`).join('')||'<div class="note">Burada bir şey yok.</div>';
+drawOd();$('odChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;[...$('odChips').children].forEach(x=>x.classList.toggle('on',x===c));odF=+c.dataset.f;drawOd()};
+$('odList').onclick=e=>{const c=e.target.closest('[data-od]');if(!c)return;const o=OD[+c.dataset.od];o[3]^=1;toast(o[3]?'Teslim edildi olarak işaretlendi':'Yaklaşanlara geri alındı');drawOd()};
+/* yemek */
+const MN=[[['Mercimek çorbası',180,1],['Tavuk sote',420],['Pirinç pilavı',260,1],['Mevsim salata',90,1],['Sütlaç',240,1]],[['Ezogelin çorbası',190,1],['Izgara köfte',480],['Bulgur pilavı',240,1],['Cacık',110,1],['Meyve',80,1]],[['Domates çorbası',150,1],['Fırın makarna',450,1],['Zeytinyağlı fasulye',210,1],['Yoğurt',120,1],['Revani',310,1]],[['Yayla çorbası',170,1],['Etli nohut',430],['Pirinç pilavı',260,1],['Turşu',30,1],['Kemalpaşa',280,1]],[['Tarhana çorbası',160,1],['Balık tava',460],['Roka salatası',70,1],['Patates kızartması',320,1],['Helva',300,1]]];
+let mSel=3;const drawM=()=>{$('mDays').innerHTML=DAYS.map((d,i)=>`<div class="day ${i===mSel?'on':''}" data-m="${i}"><small>${d}</small><b>${NUM[i]}</b></div>`).join('');
+ $('mList').innerHTML=MN[mSel].map((m,k)=>`<div class="dish"><i>${['Çorba','Ana','Yan','Yan','Tatlı'][k]}</i><div><h4>${m[0]}${m[2]&&k===1?'<span class="v">Vejetaryen</span>':''}</h4><p>${['Çorba','Ana yemek','Yan yemek','Yan yemek','Tatlı'][k]}</p></div><span>${m[1]} kcal</span></div>`).join('');
+ $('mKcal').textContent=MN[mSel].reduce((t,m)=>t+m[1],0)};
+drawM();$('mDays').onclick=e=>{const d=e.target.closest('.day');if(d){mSel=+d.dataset.m;drawM()}};
+/* kampus */
+const BL={A:['A Blok','Derslikler A-101 – A-310, Öğretim görevlisi odaları.',85,30],B:['B Blok · Sıradaki dersin burada','Tipografi I, 10:30 · 2. kat, 204 numaralı derslik. Asansör girişin sağında.',255,30],C:['C Blok','Derslikler C-101 – C-210, Bilgisayar laboratuvarları (Lab 1-3).',85,180],K:['Kütüphane','Hafta içi 08:30 – 20:00. Öğrenci kartınla giriş yap, kitap ödünç al.',85,240],Y:['Kafeterya','11:30 – 14:30 öğle yemeği. Günün menüsü uygulamada.',255,180],O:['Öğrenci İşleri','Hafta içi 09:00 – 17:00. Belge, kayıt ve mazeret işlemleri.',255,230]};
+const selB=b=>{document.querySelectorAll('#mapSvg .bl').forEach(g=>g.classList.toggle('on',g.dataset.b===b));const x=BL[b];$('bT').textContent=x[0];$('bP').textContent=x[1];$('pin').setAttribute('transform',`translate(${x[2]} ${x[3]+2})`)};
+selB('B');$('mapSvg').onclick=e=>{const g=e.target.closest('.bl');if(g)selB(g.dataset.b)};
+/* profil */
+const NS=[['Sınav hatırlatmaları','Sınavdan 1 gün önce',1],['Not açıklandığında','Anında',1],['Devamsızlık uyarısı','Sınıra yaklaşınca',1],['Duyurular','Yeni duyuru gelince',1],['Kulüp etkinlikleri','Üye olduğun kulüpler',0]];
+const drawNs=()=>$('ntSet').innerHTML=NS.map((n,i)=>`<div data-ns="${i}"><div>${n[0]}<small>${n[1]}</small></div><span class="sw ${n[2]?'on':''}"></span></div>`).join('');
+drawNs();$('ntSet').onclick=e=>{const r=e.target.closest('[data-ns]');if(!r)return;NS[+r.dataset.ns][2]^=1;drawNs()};
+document.querySelectorAll('[data-belge]').forEach(r=>r.onclick=()=>sheet('Belgeler',r.dataset.belge,'Belgen e-imzalı PDF olarak hazırlanır ve telefonuna indirilir. Kurumlara doğrulama kodu ile verilebilir. (Konsept)'));
+const syncDk=()=>$('dkSw').classList.toggle('on',document.querySelector('.ph').classList.contains('dark'));syncDk();
+$('dkRow').onclick=()=>{$('thm').click();syncDk()};$('thm').addEventListener('click',()=>setTimeout(syncDk));
+$('lnRow').onclick=()=>{const v=$('lnV');v.textContent=v.textContent.startsWith('Tür')?'English ›':'Türkçe ›';toast('Dil seçimi konseptte görsel olarak gösterilir')};
+
+/* acilis + giris */
+{let noMode=0;const lg=$('lgn'),sp=$('spl');
+setTimeout(()=>{lg.classList.remove('hid');sp.classList.add('hid')},1800);
+$('lgEye').onclick=()=>{const p=$('lgP');p.type=p.type==='password'?'text':'password'};
+$('lgM').onclick=()=>{noMode^=1;$('lgL1').textContent=noMode?'Öğrenci numarası':'E-posta';$('lgU').type=noMode?'text':'email';$('lgU').inputMode=noMode?'numeric':'email';$('lgU').placeholder=noMode?'2026xxxxxx':'ad.soyad@ogr.sisli.edu.tr';$('lgM').textContent=noMode?'E-posta ile giriş yap':'Öğrenci numaran ile giriş yap';$('lgU').value='';$('lgEr').textContent=''};
+$('lgF').onclick=()=>toast('Şifre sıfırlama bağlantısı okul e-postana gönderilir');
+$('lgB').onclick=()=>{const u=$('lgU').value.trim(),p=$('lgP').value;if(!u||!p){$('lgEr').textContent=noMode?'Öğrenci numarası ve şifreni gir':'E-posta ve şifreni gir';return}
+ $('lgEr').textContent='';$('lgB').classList.add('ld');$('lgB').firstChild.textContent='Giriş yapılıyor…';
+ setTimeout(()=>{$('lgP').value='';$('lgB').classList.remove('ld');$('lgB').firstChild.textContent='Giriş yap';lg.classList.add('hid');go('home')},900)};
+$('outB').onclick=()=>{lg.classList.remove('hid')}}
+
+/* v8 */
+const EMP={
+ done:'<svg viewBox="0 0 150 120"><circle cx="75" cy="60" r="52" fill="var(--tg)"/><rect x="48" y="30" width="54" height="64" rx="10" fill="var(--card)" stroke="var(--g)" stroke-width="4"/><path d="M60 62l10 10 20-22" fill="none" stroke="var(--g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116" cy="30" r="5" fill="var(--g)"/><circle cx="30" cy="86" r="4" fill="var(--b)"/><path d="M118 82l6 6M124 82l-6 6" stroke="var(--b)" stroke-width="3" stroke-linecap="round"/></svg>',
+ find:'<svg viewBox="0 0 150 120"><circle cx="75" cy="60" r="52" fill="var(--tb)"/><rect x="40" y="34" width="56" height="44" rx="8" fill="var(--card)" stroke="var(--b)" stroke-width="3"/><path d="M50 48h36M50 58h26M50 68h30" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="74" r="16" fill="var(--card)" stroke="var(--b)" stroke-width="5"/><path d="M110 86l12 12" stroke="var(--b)" stroke-width="7" stroke-linecap="round"/></svg>'};
+const empty=(k,t,p)=>`<div class="emp">${EMP[k]}<h4>${t}</h4><p>${p}</p></div>`;
+/* duyuru arama + bos ekran */
+let annF='all';
+const drawAnn2=()=>{const q=$('annQ').value.trim().toLocaleLowerCase('tr-TR');const r=ANN.map((a,i)=>[a,i]).filter(([a])=>(annF==='all'||a[2]===annF)&&(!q||a[3].toLocaleLowerCase('tr-TR').includes(q)));
+ $('annAll').innerHTML=r.length?r.map(([a,i])=>annRow(a,i)).join(''):empty('find','Sonuç bulunamadı','Başka bir kelime dene ya da filtreyi değiştir.');$('annAll').style.background=r.length?'':'none'};
+$('annChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;[...$('annChips').children].forEach(x=>x.classList.toggle('on',x===c));annF=c.dataset.f;drawAnn2()};
+$('annQ').oninput=drawAnn2;
+/* odev: animasyonlu teslim + bos ekran */
+const drawOd2=()=>{const r=OD.map((o,i)=>[o,i]).filter(([o])=>o[3]===odF);
+ $('odList').innerHTML=r.length?r.map(([o,i])=>`<div class="od ${o[3]?'done':''}"><div class="ck ${o[3]?'on':''}" data-od="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><div><h4>${o[0]}</h4><p>${o[1]}</p></div><span class="cd ${!o[3]&&o[2]<=3?'u':''}">${o[3]?'Teslim edildi':o[2]===1?'Yarın':o[2]+' gün'}</span></div>`).join('')
+ :odF?empty('find','Henüz teslim yok','Teslim ettiğin ödevler burada listelenir.'):empty('done','Hepsini bitirdin!','Yaklaşan ödevin yok. Yeni ödev gelince haber vereceğiz.')};
+$('odChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;[...$('odChips').children].forEach(x=>x.classList.toggle('on',x===c));odF=+c.dataset.f;drawOd2()};
+$('odList').onclick=e=>{const c=e.target.closest('[data-od]');if(!c)return;const o=OD[+c.dataset.od];c.classList.add('on');c.closest('.od').classList.add('bye');
+ setTimeout(()=>{o[3]^=1;toast(o[3]?'Teslim edildi olarak işaretlendi':'Yaklaşanlara geri alındı');drawOd2()},330)};
+drawOd2();
+/* cevrimdisi */
+const offOn=()=>$('off').classList.add('on');
+$('offRow').onclick=offOn;addEventListener('offline',offOn);
+$('offB').onclick=()=>{const b=$('offB');b.innerHTML='<span class="spin"></span>';setTimeout(()=>{b.textContent=tr('Tekrar dene');if(navigator.onLine){$('off').classList.remove('on');toast(tr('Bağlantı geri geldi'))}},1100)};
+/* iskelet yukleme */
+const SK='<div class="sk t"></div><div class="sk s"></div><div class="sk" style="height:90px"></div><div class="sk" style="height:70px"></div><div class="sk" style="height:70px"></div><div class="sk" style="height:70px"></div>';
+const skel=id=>{if(id==='home'||id==='widget'||id==='card')return;const sc=$(id);const k=document.createElement('div');k.className='skel';k.innerHTML=SK;sc.appendChild(k);setTimeout(()=>k.remove(),420)};
+/* ingilizce */
+const EN={'Öğrenci Uygulaması':'Student App','Hoş geldin':'Welcome','UMIS hesabınla giriş yap':'Sign in with your UMIS account','E-posta':'Email','Şifre':'Password','Giriş yap':'Sign in','Şifremi unuttum':'Forgot password','Öğrenci numaran ile giriş yap':'Sign in with student number','Konsept · Giriş bilgileri hiçbir yere gönderilmez.':'Concept · Login details are never sent anywhere.','Bu dönem':'This term','Not hesapla':'Calculator','Transkript':'Transcript','AGNO':'GPA','Dönem ort. (tahmini)':'Term avg. (est.)','AKTS':'ECTS','Ara sınav notların açıklandı · Finaller 4 Ocak’ta':'Midterm grades are out · Finals start 4 January','Final notunu kaydır, harf notunu ve ortalamanı gör':'Slide your final grade to see your letter grade and average','Not dökümü':'Grade report','Ara (%40)':'Midterm (40%)','Final (%60)':'Final (60%)','2026-2027 Güz Yarıyılı · Grafik Tasarımı':'2026-27 Fall · Graphic Design','2026-2027 Güz (devam ediyor)':'2026-27 Fall (in progress)','2025-2026 Bahar (örnek önceki dönem)':'2025-26 Spring (sample previous term)','Temel Fotoğraf':'Basic Photography','Renk Bilgisi':'Colour Theory','Görsel Kültür':'Visual Culture','Atatürk İlkeleri I':'Atatürk’s Principles I','Konsept · Örnek veri. Ağırlık: ara %40, final %60. Finalden en az 50, ortalamada en az 60 gerekir; harf aralıkları okul yönetmeliğine göre ayarlanır.':'Concept · Sample data. Weighting: midterm 40%, final 60%. You need at least 50 in the final and 60 overall; grade bands follow school regulations.','Güz Yarıyılı Ara Sınav Mazeret ve Telafi Sınavı Başvuru Sonuçları ile Sınav Tarihleri':'Fall midterm make-up exam: application results and exam dates','Güz Yarıyılı Ara Sınav Mazeret ve Telafi Sınavı Hakkında':'About the fall midterm make-up exam','Erasmus+ Öğrenci Hareketliliği Kazanan Öğrencilere İlişkin Duyuru':'Erasmus+ mobility: list of selected students','Geleceğimizi Keşfediyoruz III. Sektör Buluşması':'Discovering Our Future: 3rd Industry Meetup','Dünya Sivil Havacılık Günü kutlu olsun!':'Happy International Civil Aviation Day!','Going Global 2026 Konferansı’ndaydık':'We were at Going Global 2026','İstanbul Modern’de üretim yöntemleri atölyesi':'Production methods workshop at Istanbul Modern','IFTE Havacılık Eğitim Fuarı':'IFTE Aviation Training Fair','ICSIE 2026 Travnik’te gerçekleştirildi':'ICSIE 2026 held in Travnik','Havacılıkta Deneyim Buluşması':'Aviation Experience Talk','Logitrans Fuarı’ndaydık':'We were at the Logitrans Fair','“Kariyerin bir anda değil, sabırla, emekle ve kararlılıkla inşa edildiğine inanıyorum.”':'“I believe a career is built not overnight, but with patience, effort and determination.”','2-6 Şubat · Harç ödemesi':'2-6 February · Tuition payment','Günaydın,':'Good morning,','Sıradaki dersin':'Your next class','● Yaklaşıyor':'● Starting soon','Hızlı erişim':'Quick access','Ders Programı':'Schedule','Sınavlar':'Exams','Devamsızlık':'Attendance','Notlarım':'My Grades','Takvim':'Calendar','Staj':'Internship','Kulüpler':'Clubs','Ödevler':'Assignments','Yemek':'Menu','Kampüs':'Campus','Profil':'Profile','Duyurular':'Announcements','Tümü':'All','Sınav':'Exam','Etkinlik':'Event','Etkinlikler':'Events','Kampüsten':'From campus','Kasım Bülteni':'November Newsletter','Mezun Sohbetleri':'Alumni Talks','Konferans':'Conference','Kongre':'Congress','Kariyer':'Career','Fuar':'Fair','İç Mekan Tasarımı':'Interior Design','Sivil Havacılık':'Civil Aviation',
+'Erasmus Bilgilendirme Toplantısı':'Erasmus Information Meeting','Tiyatro İzleme Etkinliği':'Theatre Night','Kadrajın Ardında':'Behind the Frame','Okuldan gelen her şey tek yerde.':'Everything from school in one place.','Duyurularda ara':'Search announcements','Sonuç bulunamadı':'No results','Başka bir kelime dene ya da filtreyi değiştir.':'Try another word or change the filter.',
+'Grafik Tasarımı · 2026-2027 Güz':'Graphic Design · 2026-27 Fall','Pzt':'Mon','Sal':'Tue','Çar':'Wed','Per':'Thu','Cum':'Fri','Uzaktan':'Online','Ortak Ders':'Common course',
+'Tipografi I':'Typography I','Temel Tasarım':'Basic Design','Bilgisayar Destekli Tasarım I':'Computer-Aided Design I','Sanat Tarihi':'Art History','Fotoğrafçılık':'Photography','Türk Dili I':'Turkish Language I','Grafik Tasarım Atölyesi':'Graphic Design Studio','İngilizce I':'English I','Desen ve Çizim':'Drawing',
+'2026-2027 Güz Yarıyılı · Ara sınav sonuçları':'2026-27 Fall · Midterm results','Ara sınav ortalaman':'Midterm average','Açıklanan':'Published','Ara sınav notu · Final bekleniyor':'Midterm grade · Final pending','Henüz açıklanmadı':'Not published yet','Konsept · Örnek veri':'Concept · Sample data',
+'Ana Sayfa':'Home','Tümünü okundu say':'Mark all as read','Bildirimler':'Notifications','Bugün':'Today','Dün':'Yesterday','Bu hafta':'This week','Tipografi I ara sınav notun açıklandı':'Your Typography I midterm grade is out','Notun 76. Ayrıntılar Notlarım bölümünde.':'You got 76. Details in My Grades.','Sıradaki dersin 10:30’da':'Your next class is at 10:30','Tipografi I · Maslak, B Blok 204':'Typography I · Maslak, Block B 204','İngilizce I: 2 saat devamsızlık hakkın kaldı':'English I: 2 hours of absence left','Sınırı aşarsan finale giremezsin.':'If you exceed it, you can’t take the final.','Erasmus Bilgilendirme Toplantısı yarın':'Erasmus information meeting tomorrow','Başvuru koşulları ve süreç anlatılacak.':'Requirements and process will be explained.','Final sınavı takvimi yayımlandı':'Final exam schedule published','Sınavların 4 Ocak’ta başlıyor.':'Your exams start on 4 January.','Dijital Medya ve İçerik Kulübü':'Digital Media & Content Club','Yeni etkinlik: “Kadrajın Ardında” videosu yayında.':'New event: “Behind the Frame” video is live.',
+'Sınav Takvimi':'Exam Calendar','2026-2027 Güz · Grafik Tasarımı 1. sınıf':'2026-27 Fall · Graphic Design, Year 1','Final':'Finals','Bütünleme':'Make-up','Ara sınav':'Midterms','Final haftası: 4-15 Ocak 2027':'Finals week: 4-15 January 2027','Bütünleme haftası: 25-29 Ocak 2027':'Make-up week: 25-29 January 2027','Bütünleme sınavları':'Make-up exams','Saatler daha sonra ilan edilecek.':'Times will be announced later.','Ara sınavlar tamamlandı':'Midterms completed','Bitti':'Done','Konsept · Tarihler örnektir; kesin takvim okul tarafından ilan edilir.':'Concept · Sample dates; the official calendar is announced by the school.',
+'Katıl, etkinliklerden ilk sen haberdar ol.':'Join and hear about events first.','Çekim, kurgu ve sosyal medya':'Filming, editing and social media','Üyesin':'Member','Katıl':'Join','Son etkinlik':'Latest event','Kariyer ve Gelişim Kulübü':'Career & Development Club','CV, mülakat ve sektör buluşmaları':'CVs, interviews and industry meetups','Dış Ticaret Kulübü':'Foreign Trade Club','Lojistik ve uluslararası ticaret':'Logistics and international trade','E-Ticaret ve Pazarlama Kulübü':'E-Commerce & Marketing Club','Dijital pazarlama ve marka':'Digital marketing and branding',
+'Her derste en fazla %30 devamsızlık hakkın var.':'You may miss up to 30% of each course.','Konsept · Örnek veri. Yoklama, öğrenci kartındaki QR ile alınır.':'Concept · Sample data. Attendance is taken with the QR on your student card.',
+'Akademik Takvim':'Academic Calendar','2026-2027 Eğitim Öğretim Yılı':'2026-27 Academic Year','Tatil':'Holiday','Kayıt':'Registration','Dönem':'Term','Güz yarıyılı dersleri başlıyor':'Fall term classes begin','Ders kayıtları tamamlandı':'Course registration completed','Cumhuriyet Bayramı':'Republic Day','Resmi tatil, ders yok':'Public holiday, no classes','Ara sınav haftası':'Midterm week','Mazeret sınavı başvuruları':'Make-up exam applications','Öğrenci İşleri Birimi':'Student Affairs Office','Yılbaşı':'New Year’s Day','Resmi tatil':'Public holiday','Final sınavları':'Final exams','Bahar dönemi kayıt yenileme':'Spring term registration','Bahar yarıyılı dersleri başlıyor':'Spring term classes begin','Konsept · Tarihler örnektir; resmi takvim okul tarafından ilan edilir.':'Concept · Sample dates; the official calendar is announced by the school.',
+'Proje teslimlerin ve kalan süreler.':'Your project deadlines and time left.','Yaklaşan':'Upcoming','Teslim edildi':'Submitted','Yarın':'Tomorrow','Afiş tasarımı: Kendi tipografik afişin':'Poster design: your own typographic poster','Renk çemberi ve kontrast çalışması':'Colour wheel and contrast study','Portre serisi, 10 kare':'Portrait series, 10 shots','Logo yenileme projesi, 3 öneri':'Logo redesign project, 3 options','Rönesans sanatçısı sunumu':'Renaissance artist presentation','Illustrator vektör çizim ödevi':'Illustrator vector drawing assignment','Hepsini bitirdin!':'All done!','Yaklaşan ödevin yok. Yeni ödev gelince haber vereceğiz.':'No upcoming assignments. We’ll let you know when one arrives.','Henüz teslim yok':'Nothing submitted yet','Teslim ettiğin ödevler burada listelenir.':'Assignments you submit will appear here.','Teslim edildi olarak işaretlendi':'Marked as submitted','Yaklaşanlara geri alındı':'Moved back to upcoming',
+'Günün Menüsü':'Today’s Menu','Kafeterya · 11:30 – 14:30':'Cafeteria · 11:30 – 14:30','Toplam':'Total','Öğrenci fiyatı':'Student price','Çorba':'Soup','Ana':'Main','Yan':'Side','Tatlı':'Dessert','Ana yemek':'Main course','Yan yemek':'Side dish','Vejetaryen':'Vegetarian','Konsept · Menü ve fiyat örnektir.':'Concept · Sample menu and price.','Mercimek çorbası':'Lentil soup','Ezogelin çorbası':'Ezogelin soup','Domates çorbası':'Tomato soup','Yayla çorbası':'Yogurt soup','Tarhana çorbası':'Tarhana soup','Tavuk sote':'Chicken sauté','Izgara köfte':'Grilled meatballs','Fırın makarna':'Baked pasta','Etli nohut':'Chickpeas with meat','Balık tava':'Pan-fried fish','Pirinç pilavı':'Rice pilaf','Bulgur pilavı':'Bulgur pilaf','Zeytinyağlı fasulye':'Green beans in olive oil','Mevsim salata':'Seasonal salad','Cacık':'Cacık (yogurt & cucumber)','Yoğurt':'Yogurt','Turşu':'Pickles','Roka salatası':'Rocket salad','Patates kızartması':'French fries','Sütlaç':'Rice pudding','Meyve':'Fruit','Revani':'Revani (semolina cake)','Kemalpaşa':'Kemalpaşa dessert','Helva':'Halva',
+'Dersliğini, kütüphaneyi, kafeteryayı bul.':'Find your classroom, the library, the cafeteria.','A Blok':'Block A','B Blok':'Block B','C Blok':'Block C','Kütüphane':'Library','Kafeterya':'Cafeteria','Öğrenci İşleri':'Student Affairs','B Blok · Sıradaki dersin burada':'Block B · Your next class is here','Tipografi I, 10:30 · 2. kat, 204 numaralı derslik. Asansör girişin sağında.':'Typography I, 10:30 · 2nd floor, room 204. The lift is to the right of the entrance.','Derslikler A-101 – A-310, Öğretim görevlisi odaları.':'Classrooms A-101 – A-310, lecturers’ offices.','Derslikler C-101 – C-210, Bilgisayar laboratuvarları (Lab 1-3).':'Classrooms C-101 – C-210, computer labs (Lab 1-3).','Hafta içi 08:30 – 20:00. Öğrenci kartınla giriş yap, kitap ödünç al.':'Weekdays 08:30 – 20:00. Enter with your student card and borrow books.','11:30 – 14:30 öğle yemeği. Günün menüsü uygulamada.':'Lunch 11:30 – 14:30. Today’s menu is in the app.','Hafta içi 09:00 – 17:00. Belge, kayıt ve mazeret işlemleri.':'Weekdays 09:00 – 17:00. Documents, registration and excuses.','Yol tarifi al':'Get directions','Konsept · Şematik plan, gerçek ölçekte değildir.':'Concept · Schematic plan, not to scale.',
+'Grafik Tasarımı · 1. sınıf':'Graphic Design · Year 1','Belgeler':'Documents','Öğrenci belgesi':'Student certificate','Barkodlu, PDF':'Barcoded, PDF','Al ›':'Get ›','Transkript':'Transcript','Not dökümü, PDF':'Grade report, PDF','Sınav hatırlatmaları':'Exam reminders','Sınavdan 1 gün önce':'1 day before the exam','Not açıklandığında':'When grades are published','Anında':'Instantly','Devamsızlık uyarısı':'Attendance alert','Sınıra yaklaşınca':'When close to the limit','Yeni duyuru gelince':'When a new announcement arrives','Kulüp etkinlikleri':'Club events','Üye olduğun kulüpler':'Clubs you joined','Görünüm':'Appearance','Karanlık mod':'Dark mode','Dil':'Language','Türkçe ›':'English ›','Çıkış yap':'Log out','Şişli MYO · Uygulama konsepti v2':'Şişli MYO · App concept v2','Ana ekran widget’ı':'Home screen widget','iPhone ve Android':'iPhone and Android','Gör ›':'View ›','Bağlantı yok ekranı':'No connection screen','Önizleme':'Preview',
+'Öğrenci Kartı':'Student Card','Turnikede ve etkinlik girişlerinde okut.':'Scan it at the turnstile and at events.','Öğrenci':'Student','Grafik Tasarımı Programı':'Graphic Design Programme','Öğrenci no':'Student no','Sınıf':'Year','Geçerlilik':'Valid','Okutmaya hazır':'Ready to scan','Kod 30 saniyede bir yenilenir':'The code refreshes every 30 seconds','Turnike':'Turnstile','Giriş':'Entry','Yoklama':'Attendance','Derse giriş':'Class check-in','Katılım':'Check-in','Program':'Schedule','Kart':'Card','Notlar':'Grades','Devamını sitede oku':'Read more on the website','Tamam':'OK',
+'İnternet bağlantısı yok':'No internet connection','Öğrenci kartın ve notların çevrimdışı da çalışır. Bağlanınca her şey güncellenir.':'Your schedule and student card work offline. Everything updates when you reconnect.','Tekrar dene':'Try again','Bağlantı geri geldi':'Back online',
+'Uygulamayı açmadan sıradaki dersini gör.':'See your next class without opening the app.','Perşembe 10 Aralık':'Thursday 10 December','Afiş teslimi':'Poster due','Ana ekran':'Home screen','Sıradaki ders':'Next class','B Blok 204 · 25 dk':'Block B 204 · 25 min','Bugün · Per 10':'Today · Thu 10','İngilizce I: 1 saat hakkın kaldı':'English I: 1 hour left','Widget, ders saatine göre kendini günceller. Dokununca uygulamada ilgili ekran açılır.':'The widget updates itself with your timetable. Tap it to open the right screen in the app.',
+'Maslak · B Blok 204':'Maslak · Block B 204','Bugün · 10 Aralık':'Today · 10 December','Ara':'Dec','Oca':'Jan','Kas':'Nov','Eyl':'Sep','Eki':'Oct','Şub':'Feb','Sınır doldu':'Limit reached','Konsept: oturum açık kalır, her girişte şifre sorulmaz':'Concept: you stay signed in, no password every time','Belgen e-imzalı PDF olarak hazırlanır ve telefonuna indirilir. Kurumlara doğrulama kodu ile verilebilir. (Konsept)':'Your document is prepared as an e-signed PDF and saved to your phone. It can be shared with a verification code. (Concept)',
+'Okul sadece yeni bir yüz değil, cebindeki bir asistan.':'Not just a new look, an assistant in your pocket.'};
+const RX=[[/^(\d+) AKTS · Ara sınav notu henüz açıklanmadı$/,'$1 ECTS · Midterm grade not published yet'],[/^(\d+) AKTS$/,'$1 ECTS'],[/^Geçmek için finalden en az (\d+) · CC için (\d+)$/,'To pass you need $1 in the final · $2 for CC'],[/^Ara (\d+) · Ortalama ([\d,]+)$/,'Midterm $1 · Average $2'],[/^(\d+) gün$/,'$1 days'],[/^(\d+) dk$/,'$1 min'],[/^Not: (\d+)$/,'Grade: $1'],[/^([\d,]+) \/ (\d+) sa$/,(m,a,b)=>a.replace(',','.')+' / '+b+' h'],[/^(\d+) saat hakkın kaldı · Haftada (\d+) saat$/,'$1 h left · $2 h/week'],[/^Sınır doldu · Haftada (\d+) saat$/,'Limit reached · $1 h/week'],
+ [/^ dersinde sınıra çok yakınsın: (\d+) saat hakkın kaldı\. Sınırı aşarsan finale giremezsin\.$/,': you are close to the limit, $1 h left. If you exceed it, you can’t take the final.'],[/^Ara sınav notu$/,'Midterm grade']];
+const MON=[['Aralık','December'],['Kasım','November'],['Ocak','January'],['Şubat','February'],['Yeni','New'],['Öğr. Gör.','Lect.'],['Stüdyo','Studio'],['Atölye','Studio'],['Uzaktan','Online'],['Fuarı','Fair'],['Kemalpaşa dessert','Kemalpaşa']];
+let LANG='tr';const ORIG=new WeakMap();
+const tr=t=>{if(LANG!=='en')return t;const k=t.trim();if(!k)return t;if(EN[k])return t.replace(k,EN[k]);for(const[r,v]of RX)if(r.test(t))return t.replace(r,v);let o=t;for(const[a,b]of MON)o=o.split(a).join(b);return o};
+const trNode=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode())L.push(n);
+ L.forEach(n=>{if(LANG==='en'){if(!ORIG.has(n))ORIG.set(n,n.nodeValue);const v=tr(ORIG.get(n));if(v!==n.nodeValue)n.nodeValue=v}else if(ORIG.has(n)){n.nodeValue=ORIG.get(n);ORIG.delete(n)}});
+ if(root.querySelectorAll)root.querySelectorAll('input[placeholder]').forEach(i=>{i.dataset.ph=i.dataset.ph||i.placeholder;i.placeholder=LANG==='en'?(EN[i.dataset.ph]||i.dataset.ph):i.dataset.ph})};
+new MutationObserver(ms=>{if(LANG!=='en')return;ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1)trNode(x);else if(x.nodeType===3){ORIG.set(x,x.nodeValue);x.nodeValue=tr(x.nodeValue)}}))}).observe(document.querySelector('.ph'),{childList:true,subtree:true});
+const setLang=l=>{LANG=l;document.documentElement.lang=l;trNode(document.querySelector('.ph'));try{localStorage.setItem('smyo-lang',l)}catch(e){}};
+$('lnRow').onclick=()=>{setLang(LANG==='en'?'tr':'en');toast(LANG==='en'?'Language: English':'Dil: Türkçe')};
+try{if(localStorage.getItem('smyo-lang')==='en')setLang('en')}catch(e){}
+/* navigation */
+const go=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#nav>div').forEach(n=>n.classList.toggle('on',n.dataset.go===id));$('sb').classList.toggle('w',id==='home');document.getElementById(id).scrollTop=0;$('nav').style.display=id==='widget'?'none':'';$('sb').classList.toggle('w',id==='home'||id==='widget');skel(id)};
+/* sheets */
+const SH={sinav:['Sınav','Sınav takvimi','Ara sınav, mazeret ve final tarihleri derslerinle birlikte burada. Sınavdan bir gün önce bildirim gelir.'],
+ not:['Notlar','Notlarım','Ara sınav ve final notların, harf notların ve ortalaman. Not girildiğinde anında bildirim.'],
+ erasmus:['Erasmus+','Erasmus+ Ofisi','Öğrenim ve staj hareketliliği başvuruları, sonuçlar ve bilgilendirme toplantıları.'],
+ staj:['Staj','Staj ve Mesleki Uygulama','Staj başvurusu, evrak takibi ve Kariyer Merkezi ilanları tek ekranda.'],
+ tiyatro:['Etkinlik · 2 Aralık','Tiyatro İzleme Etkinliği','Sağlık, Kültür ve Spor Birimi’nin tiyatro etkinliğine tüm öğrencilerimiz davetli.','','https://www.sisli.edu.tr/paylasim/tiyatro-izleme-etkinligi/'],
+ sektor:['Etkinlik · 25 Kasım','Geleceğimizi Keşfediyoruz III. Sektör Buluşması','Sektör temsilcileriyle öğrencilerimizi buluşturan kariyer etkinliği.','','https://www.sisli.edu.tr/paylasim/gelecegimizi-kesfediyoruz-iii-sektor-bulusmasi/'],
+ kadraj:['Etkinlik · 26 Kasım','Kadrajın Ardında','Yönetmen Enes Şener, Dijital Medya ve İçerik Kulübümüzün konuğu olarak öğrencilerimizle stüdyoda buluştu.','v:img/kadraj.mp4','https://www.sisli.edu.tr/paylasim/kadrajin-ardinda/'],
+ shg:['Sivil Havacılık · 7 Aralık','Dünya Sivil Havacılık Günü kutlu olsun!','Sivil Havacılık Kabin Hizmetleri öğrencilerimizle 7 Aralık Dünya Sivil Havacılık Günü’nü kutladık.','img/shg0.jpg|img/shg1.jpg|img/shg2.jpg|img/shg3.jpg','https://www.sisli.edu.tr/kategori/etkinlikler/'],
+ gg:['Konferans · 17-19 Kasım','Going Global 2026 Konferansı’ndaydık','Öğr. Gör. İsmail Can Albayrak, YÖK ve British Council’in Going Global 2026 Konferansı’na katıldı.','img/goingglobal.jpg','https://www.sisli.edu.tr/kategori/etkinlikler/'],
+ im:['İç Mekan Tasarımı · Atölye','İstanbul Modern’de üretim yöntemleri atölyesi','İç Mekan Tasarımı 1. sınıf öğrencilerimiz İstanbul Modern’de üretim yöntemleri atölyesine katıldı.','img/imodern.jpg','https://www.sisli.edu.tr/kategori/etkinlikler/'],
+ if:['Sivil Havacılık · Fuar','IFTE Havacılık Eğitim Fuarı','Sivil Havacılık Kabin Hizmetleri öğrencilerimiz Uluslararası Havacılık Eğitim Fuarı’ndaydı.','img/ifte.jpg','https://www.sisli.edu.tr/kategori/etkinlikler/'],
+ ic:['Kongre','ICSIE 2026 Travnik’te gerçekleştirildi','ICSIE 2026 kongresi bu yıl Bosna-Hersek’in Travnik kentinde yapıldı.','img/icsie.jpg','https://www.sisli.edu.tr/kategori/etkinlikler/'],
+ hv:['Kariyer · Söyleşi','Havacılıkta Deneyim Buluşması','Turkish Airlines’ın eski Kabin Hizmetleri Müdürü Nevin Çolak, öğrencilerimizle buluştu.','img/havacilik.jpg','https://www.sisli.edu.tr/kategori/etkinlikler/'],
+ lg:['Fuar','Logitrans Fuarı’ndaydık','Kulüplerimiz Logitrans Uluslararası Transport Lojistik Fuarı’na katıldı.','img/logitrans.jpg','https://www.sisli.edu.tr/kategori/etkinlikler/'],
+ mezun:['Kasım Bülteni · Mezun Sohbetleri','Umut Tuncay','Turizm ve Otel İşletmeciliği 2024 mezunu Umut Tuncay, kariyer yolculuğunu anlatıyor.','img/mezun.jpg','https://www.sisli.edu.tr/kategori/etkinlikler/']};
+const sheet=(tag,t,p,m,u)=>{$('shL').hidden=!u;if(u)$('shL').href=u;$('shM').innerHTML=!m?'':m.startsWith('v:')?`<video src="${m.slice(2)}" controls autoplay playsinline poster="img/kadraj_poster.jpg"></video>`:`<div class="gal">${m.split('|').map(x=>`<img src="${x}" alt="">`).join('')}</div>`;$('shTag').textContent=tag;$('shT').textContent=t;$('shP').textContent=p;$('sh').classList.add('on')};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const s=e.target.closest('[data-sheet]');if(s){sheet(...SH[s.dataset.sheet]);return}
+ const a=e.target.closest('[data-ann]');if(a){const x=ANN[+a.dataset.ann];sheet(x[2]+' · '+x[0]+' '+({Ara:'Aralık'}[x[1]]||x[1]),x[3],x[4],'',x[5]);return}
+ if(e.target.id==='sh'||e.target.id==='shB'){$('sh').classList.remove('on');$('shM').innerHTML=''}});
+</script></body></html>
